@@ -1,7 +1,7 @@
 # Writing Skills — 中文写作 Skill 套件
 
 > 一套可独立安装、按场景路由的写作 Skill 套件。核心是 **writing-hub 总控** +
-> **四个文体模块**，与各平台的官方写作 Skill **互补共存**（官方能干的直接路由过去，
+> **六个文体模块**，与各平台的官方写作 Skill **互补共存**（官方能干的直接路由过去，
 > 本套件只做它擅长的：观点深度 + 反 AI 腔 + 个性化）。
 
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -30,13 +30,15 @@ writing-essey-skills/
 │       ├── user_profile_template.md#   用户写作身份档案（轻量/完整版）
 │       └── privacy_review.md       #   隐私审核机制（强制）
 ├── essay-writing/                  # 【模块】议论文/观点文（知乎/公众号/小红书/抖音）
-│   ├── SKILL.md                    #   三层原则 + 场景体 + 18项检查
+│   ├── SKILL.md                    #   三层原则 + 场景体 + 公众号爆款传播模式 + 18项检查
 │   ├── assets/example_article.md   #   示例文章（含技法标注）
 │   └── references/
 │       ├── writing_techniques.md   #   五大核心技法详解
 │       ├── structure_variants.md   #   对比/祛魅/悖论三种变体
 │       ├── thinking_toolkit.md     #   概念制造/生产者思维/脏词策略等
 │       └── platform_adaptation.md  #   知乎/公众号/小红书/抖音平台规则
+├── science-writing/                # 【模块】知识科普体（费曼式：类比先于术语）
+├── story-writing/                  # 【模块】知乎故事型回答（8种故事模板）
 ├── job-writing/                    # 【模块】求职材料（简历/求职信/面试/自我介绍）
 ├── campus-writing/                 # 【模块】校园行政文案（通知/请示/函/总结/方案）
 └── english-writing/                # 【模块】英文写作与润色（邮件/自我介绍/论文润色/中译英）
@@ -50,8 +52,9 @@ writing-essey-skills/
 ### 豆包（Doubao）
 
 1. 克隆/下载本仓库
-2. 将 `writing-hub/`、`essay-writing/`、`job-writing/`、`campus-writing/`、
-   `english-writing/` 五个目录复制到豆包 skills 根目录：
+2. 将 `writing-hub/`、`essay-writing/`、`science-writing/`、`story-writing/`、
+   `job-writing/`、`campus-writing/`、`english-writing/` **七个目录**复制到
+   豆包 skills 根目录：
    `C:\Users\<用户名>\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.skills\`
    （macOS/Linux 对应 `~/.doubao/.../.skills/`）
 3. 在对话中触发：直接说需求（"写一篇知乎回答""帮我改简历""写个英文邮件"），
@@ -59,14 +62,14 @@ writing-essey-skills/
 
 ### WorkBuddy
 
-1. 将五个 skill 目录复制到：`C:\Users\<用户名>\.workbuddy\skills\`（macOS/Linux 为
+1. 将七个 skill 目录复制到：`C:\Users\<用户名>\.workbuddy\skills\`（macOS/Linux 为
    `~/.workbuddy/skills/`）
 2. 对话中可用 `@skill:writing-hub` 显式触发，或直接说需求自动触发
 
 ### 其他平台（Claude Code / Cursor 等）
 
 支持 `SKILL.md`（含 `name`/`description` frontmatter）的平台均可安装：
-将各 skill 目录放入平台约定的 skills 目录，保持五个目录在同一根目录即可。
+将各 skill 目录放入平台约定的 skills 目录，保持七个目录在同一根目录即可。
 
 ### 只装部分模块？
 
@@ -80,7 +83,7 @@ writing-essey-skills/
 cd writing-essey-skills && git pull
 ```
 
-然后把更新后的五个目录重新复制到 skills 根目录。
+然后把更新后的七个目录重新复制到 skills 根目录。
 
 ## 使用方式
 
@@ -90,12 +93,33 @@ cd writing-essey-skills && git pull
 
 ```
 "帮我写一篇知乎回答：学历通胀是事实还是焦虑"     → essay-writing
+"给我讲清楚卷积神经网络是怎么工作的"             → science-writing
+"用故事写一个我大学选专业的经历"                 → story-writing
 "帮我写一封给嘉立创 AI 岗的求职信"               → job-writing
 "写一份班级秋游活动方案"                         → campus-writing
 "帮我把这段自我介绍改成英文"                     → english-writing
 "写一篇小红书种草笔记"                           → 路由到官方 doubao-newmedia-writing
 "帮我把这篇论文润色一下"                         → 路由到官方 doubao-academic-polish
 ```
+
+### 从 ima 迁移的 skill（v2.0.1）
+
+本套件整合了你在 ima 知识库安装的部分 skill：
+
+| ima skill | 整合方式 |
+|-----------|---------|
+| science-popularization | → 重建为 `science-writing` 模块 |
+| zhihu-story | → 重建为 `story-writing` 模块 |
+| wechat-longform | → 并入 `essay-writing` 公众号爆款传播模式 |
+| shuorenhua | → 并入 `writing-hub` 反 AI 腔场景分级 |
+| essay-writing | 与本地同源，以本地版本为准 |
+| humanizer-zh | 与本地反 AI 腔重复，无需导入 |
+| novel-webstory | 网文类，路由到官方 doubao-novel-writing |
+| dayan-divination | 占卜，非写作体系，保持 ima 内使用 |
+| introduce-person | 轻量工具，未纳入（可用 job-writing 自我介绍替代） |
+
+> 注：ima 存档中仅有 skill 简介，无完整正文。`science-writing` 与
+> `story-writing` 是基于简介方法论重建的新实现。
 
 ### 首次使用：建立写作身份档案（可选但强烈建议）
 
@@ -128,11 +152,23 @@ cd writing-essey-skills && git pull
 
 - **writing-hub**：跨文体公共检查（8 项）——价值增量、场景、事实、AI腔、标点、节奏、隐私
 - **essay-writing**：18 项文体检查——开篇出刀、反问、格言收束、场景体、禁词、标点纪律等
+- **science-writing**：费曼式检查——类比先行、一段一概念、精确不晦涩、边界诚实
+- **story-writing**：叙事检查——细节≥3、结论让读者自己得、真实纪律、隐私从严
 - **job-writing**：证据化检查——无形容词空转、STAR 完整、量化结果、岗位针对性
 - **campus-writing**：公文检查——文体格式、六要素完整、无空转套话
 - **english-writing**：地道性检查——回译测试、冗余删除、语域匹配、学术限定
 
 ## 更新日志
+
+### v2.0.1 (2026-09-11)
+
+- **整合 ima 知识库 skill**：分析 9 个 ima 自建 skill，判定重复/可用/跳过
+- 新增 `science-writing`：知识科普体（费曼式）——重建自 ima `science-popularization`
+- 新增 `story-writing`：知乎故事型回答（8 种故事模板）——重建自 ima `zhihu-story`
+- `essay-writing` 新增**公众号爆款传播模式**：五段式骨架（标题钩子→故事开场→分层论证→转折升级→金句收束）——吸收 ima `wechat-longform`
+- `writing-hub` 反 AI 腔指南新增**场景化分级去味**（chat/status/docs/public-writing 四级力度）——吸收 ima `shuorenhua`
+- 路由表扩充：科普/故事/传播/玄学边界；明确 ima `novel-webstory` 归官方 novel skill
+- README：新增 ima skill 整合对照表与说明
 
 ### v2.0.0 (2026-09-11)
 

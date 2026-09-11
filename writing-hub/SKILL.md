@@ -16,7 +16,9 @@ description: "写作总控 Skill，负责路由所有写作类请求。覆盖：
 
 | Skill | 覆盖场景 | 路由条件 |
 |-------|---------|---------|
-| `essay-writing`（本套件） | 议论文、观点文、社会评论、知乎回答、公众号文章、小红书、抖音脚本 | 观点表达 / 社会话题 / 深度长文 |
+| `essay-writing`（本套件） | 议论文、观点文、社会评论、知乎回答、公众号文章（含爆款传播模式）、小红书、抖音脚本 | 观点表达 / 社会话题 / 深度长文 |
+| `science-writing`（本套件） | 知识科普、原理讲解、费曼式通俗解释 | 科普 / 讲原理 / 给非专业的人解释 |
+| `story-writing`（本套件） | 知乎故事型回答、叙事写作、经历分享 | 用故事写 / 讲经历 / 叙事 |
 | `job-writing`（本套件） | 简历、求职信、自我介绍、面试问答、职业规划陈述 | 求职 / 招聘 / 简历 / 面试 |
 | `campus-writing`（本套件） | 校园行政通知、申请、请示、函件、工作总结、活动方案 | 校园行政 / 学生工作 / 组织公文 |
 | `english-writing`（本套件） | 英文邮件、英文自我介绍、英文润色、英语教学辅助材料 | 英文写作 / 英文润色 / 英语学习 |
@@ -24,6 +26,7 @@ description: "写作总控 Skill，负责路由所有写作类请求。覆盖：
 | 豆包官方 `doubao-academic-*` | 学术论文写作、润色、文献调研 | 正式学术论文 / 科研写作 |
 | 豆包官方 `doubao-multiplatform-rewrite` | 同一母稿多平台改写 | 已有母稿 / 一稿多发 |
 | 豆包官方 `doubao-human-signal` | 强制去 AI 味 | 用户显式要求"不要有 AI 味" |
+| 豆包官方 `doubao-novel-writing` | 网文 / 爽文 / 小说创作 | 虚构长篇创作（ima 的 novel-webstory 同归此处） |
 
 ## 执行流程
 
@@ -83,13 +86,14 @@ description: "写作总控 Skill，负责路由所有写作类请求。覆盖：
 |------|------|
 | `references/routing_table.md` | 完整路由判定表（文体 × 平台 → 目标） |
 | `references/core_principles.md` | 三层写作原则 + 通用质量闸门 |
-| `references/anti_ai_voice.md` | 反 AI 腔完整指南（致命/中级/低级/标点四层） |
+| `references/anti_ai_voice.md` | 反 AI 腔完整指南（致命/中级/低级/标点/场景分级五层） |
 | `references/user_profile_template.md` | 用户写作身份档案模板（轻量版/完整版） |
 | `references/privacy_review.md` | 隐私审核流程与规则 |
 
 ## 边界
 
 - **不做**：小说/网文（`doubao-novel-writing`）、短剧剧本（`doubao-creative-drama`）、
-  长文档书籍（`doubao-book-writer`）、正式法律/合同文书（`doubao-contract-*`）
+  长文档书籍（`doubao-book-writer`）、正式法律/合同文书（`doubao-contract-*`）、
+  占卜命理（ima 的 `dayan-divination` 类，非写作体系）
 - **套件依赖**：路由到的模块 Skill 需与 writing-hub 安装在同一 skills 根目录，
   否则跨目录引用（`../essay-writing/...`）失效。安装说明见仓库 README。

@@ -8,7 +8,9 @@
 |-------------------|------|---------|
 | 议论文、观点文、社会评论、时评、深度长文、看法、如何看待 | 议论文/观点 | `essay-writing` |
 | 知乎回答、知乎体、回答、答题 | 知乎回答 | `essay-writing` |
-| 公众号文章、推文、微信长文 | 公众号 | `essay-writing`（纯观点）或 `doubao-newmedia-writing`（需完整新媒体创作/飞书交付） |
+| 科普、讲原理、通俗解释、费曼、给非专业的人讲清楚 | 科普 | `science-writing` |
+| 用故事写、讲个经历、叙事、真实例子、故事型回答 | 故事 | `story-writing` |
+| 公众号文章、推文、微信长文、10w+、要能传播 | 公众号 | `essay-writing`（观点/传播两模式） |
 | 小红书笔记、RED、笔记、种草 | 小红书 | `essay-writing`（观点向）或 `doubao-newmedia-writing`（带货/种草向） |
 | 抖音脚本、口播、短视频文案 | 抖音 | `essay-writing`（观点口播）或 `doubao-newmedia-writing`（带货/剧情向） |
 | 简历、求职信、cover letter、自我介绍（求职）、面试问答、职业规划陈述 | 求职材料 | `job-writing` |
@@ -17,10 +19,11 @@
 | 学术论文、科研写作、期刊投稿 | 学术 | 官方 `doubao-academic-polish` / `doubao-academic-researcher` |
 | 论文润色、语法修改、表达提升 | 学术润色 | 官方 `doubao-academic-polish`（中文）或本套件 `english-writing`（英文） |
 | 母稿改写、一稿多发、多平台改写 | 改写 | 官方 `doubao-multiplatform-rewrite` |
-| 去 AI 味、别像 AI 写的 | 润色 | 官方 `doubao-human-signal`（或本套件各模块的反 AI 腔闸门） |
-| 小说、网文、故事创作 | 虚构 | 官方 `doubao-novel-writing`（**不在本套件范围**） |
+| 去 AI 味、别像 AI 写的、说人话、审稿 | 润色 | 本套件反 AI 腔闸门（含场景分级）或官方 `doubao-human-signal` |
+| 小说、网文、故事创作、爽文 | 虚构 | 官方 `doubao-novel-writing`（**不在本套件范围**；ima 的 novel-webstory 同归此处） |
 | 短剧、微电影剧本 | 虚构 | 官方 `doubao-creative-drama`（**不在本套件范围**） |
 | 手册、白皮书、书籍、长报告 | 长文档 | 官方 `doubao-book-writer`（**不在本套件范围**） |
+| 占卜、算卦、起卦 | 玄学 | **不路由**（非写作体系，ima 的 dayan-divination 保持 ima 内使用） |
 
 ## 二、平台判定（文体模糊时）
 
