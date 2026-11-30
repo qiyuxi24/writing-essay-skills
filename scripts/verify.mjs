@@ -290,6 +290,34 @@ if (!existsSync(routingPath)) {
   }
 }
 
+/* ---------- 检查 11：每个模块都要有按文体路由的触发词行 ---------- */
+
+/**
+ * 检查 6 只保证「模块出现在清单里」，不保证「用户说出来时能判到它」。
+ * 模型实际用来做判定的是 §二「按文体路由」：模块进了清单却没进 §二，
+ * 用户提需求时门面查不到关键词，会静默落进兜底——模块建了但永不触发，
+ * 而且没有任何报错。这是加模块最容易漏、也最难发现的一步。
+ */
+if (existsSync(routingPath)) {
+  const txt = readFileSync(routingPath, 'utf8')
+  const sec2 = txt.split(/^## 二、/m)[1]?.split(/^## /m)[0] ?? ''
+  if (!sec2.trim()) {
+    fail('routing_table.md', '缺少「## 二、按文体路由」一节（模型靠它判文体）')
+  } else {
+    const noRow = modules
+      .filter((m) => m.name !== 'writing-hub')
+      .filter((m) => !sec2.includes('`' + m.name + '`'))
+      .map((m) => m.name)
+    if (noRow.length > 0) {
+      fail('routing_table.md',
+        `「按文体路由」没有这些模块的触发词行：${noRow.join('、')}` +
+        '（模块在清单里但判不到，会静默落进兜底）')
+    } else {
+      pass('routing_table.md', `按文体路由覆盖全部 ${modules.length - 1} 个模块`)
+    }
+  }
+}
+
 /* ---------- 检查 7：根目录文档引用的路径存在 ---------- */
 
 for (const doc of ['README.md', 'AGENTS.md']) {
@@ -391,6 +419,48 @@ if (!existsSync(experiencePath)) {
     pass('repo', '经验层规则已接入模块契约')
   }
 }
+
+/* ---------- 检查 12：文档里的模块/目录数量不能写死错 ---------- */
+
+/**
+ * 加一个模块要改 12 处「九个模块」「十个目录」，漏一处就永久说谎，
+ * 而且没有任何报错。这里把数量变成可校验的：凡是在这几个面向使用者的文件里
+ * 写了「N 个模块 / N 个目录」，N 必须等于磁盘真实数量。
+ * CHANGELOG 不检查——它记录的是历史，当时的数字本就该是旧的。
+ */
+const CN_DIGIT = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10,
+  十一: 11, 十二: 12, 十三: 13, 十四: 14, 十五: 15 }
+
+const realModules = modules.length - 1 // 不含 writing-hub 门面
+const realDirs = modules.length // 含门面
+
+const countDocs = [
+  'README.md',
+  'AGENTS.md',
+  'package.json',
+  'writing-hub/SKILL.md',
+  'docs/install.md',
+  'docs/personalize.md',
+].filter((f) => existsSync(join(ROOT, f)))
+
+let countChecked = 0
+for (const doc of countDocs) {
+  const txt = readFileSync(join(ROOT, doc), 'utf8')
+  // 负向后顾排除「每一个模块」「任一个目录」这类泛指——它们不是数量断言
+  for (const m of txt.matchAll(/(?<![每任某这那单])([0-9]+|[一二三四五六七八九十]+)\s*个\s*(文体)?(模块|目录)/g)) {
+    const raw = m[1]
+    const n = /^[0-9]+$/.test(raw) ? Number(raw) : CN_DIGIT[raw]
+    if (n === undefined) continue
+    countChecked++
+    const isDir = m[3] === '目录'
+    const want = isDir ? realDirs : realModules
+    if (n !== want) {
+      fail(doc, `写了「${raw} 个${m[2] ?? ''}${m[3]}」，实际是 ${want} 个` +
+        (isDir ? '（含 writing-hub 门面）' : '（不含 writing-hub 门面）'))
+    }
+  }
+}
+if (countChecked > 0) pass('repo', `${countChecked} 处模块/目录数量表述与磁盘一致`)
 
 /* ---------- 输出 ---------- */
 

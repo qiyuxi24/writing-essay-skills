@@ -8,6 +8,13 @@ description: "做什么（一句）。何时用（触发词）。不做什么。
 > 复制本目录到 `<仓库根>/<新模块名>/`，把 `name` 改成目录名（必须一致），
 > 然后填下面四节。四节名字与顺序固定，`Verify` 与 `Do not` 必须在文末。
 > 写法规范见 `../writing-hub/references/module_contract.md`。
+>
+> **建完还要改两处，缺一处模块就永不触发**（verify 会拦，但别等它报错）：
+> 1. `../writing-hub/references/routing_table.md` **§一** 加模块行（模块名 / 通道 / 正文路径 / 覆盖场景）
+> 2. 同文件 **§二**「按文体路由」加一行触发词——**模型判文体读的是这里，不是 §一**
+>
+> 通道默认按需：frontmatter 加 `disable-model-invocation: true`。要自动通道先算
+> 常驻预算（`verify` 会报当前占用），超了就按 `AGENTS.md` 的分配政策做减法。
 
 > 共享件（用户档案、反 AI 腔、事实纪律、隐私审核）见
 > `../writing-hub/references/module_contract.md` §一。

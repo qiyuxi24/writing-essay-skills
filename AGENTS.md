@@ -5,7 +5,7 @@
 
 ## 这是什么
 
-中文写作 Skill 套件：一个门面（`writing-hub`）+ 九个文体模块 + 一个技能创作模块。
+中文写作 Skill 套件：一个门面（`writing-hub`）+ 若干文体模块 + 一个技能创作模块。
 纯 markdown，无运行时依赖；除两个脚本（自检、安装）外不含可执行代码。
 
 ## 仓库地图
@@ -62,8 +62,12 @@ writing-essay-skills/
    后两节必须在文末，且 `Verify` 在 `Do not` 之前
 4. 正文 ≤150 行（`writing-hub` 放宽到 160）
 5. 正文里每个以 ../ 开头的 .md 引用必须能解析到真实文件
-6. `routing_table.md` 的模块行必须与磁盘目录一一对应
-7. `package.json` 的版本号必须出现在 `CHANGELOG.md`
+6. `routing_table.md` §一 的模块行必须与磁盘目录一一对应，且通道标注与 frontmatter 一致
+7. `routing_table.md` §二「按文体路由」必须覆盖每一个模块——**只有清单行不够**，
+   模型判文体读的是 §二；缺了它模块建了也永不触发，而且不报错
+8. 面向使用者的文档（README / AGENTS / package.json / docs / hub 正文）里凡写
+   「N 个模块」「N 个目录」，N 必须等于磁盘真实数量（CHANGELOG 例外，它记的是历史）
+9. `package.json` 的版本号必须出现在 `CHANGELOG.md`
 
 ## 双通道
 
@@ -113,8 +117,14 @@ node scripts/verify.mjs        # 改完必跑，非 0 不许提交
 node scripts/install.mjs --target workbuddy   # 装到本机验证真实行为
 ```
 
-**新增模块**：复制 `template/SKILL.md` 到新目录 → 填四节 → 在
-`routing_table.md` 加一行（含通道与正文路径）→ 决定通道 → `verify` → 提交。
+**新增模块**（顺序不能颠倒，漏一步 verify 会拦）：
+
+1. 复制 `template/SKILL.md` 到新目录，填四节
+2. 决定通道：默认按需（加 `disable-model-invocation: true`）；要自动先算预算
+3. `routing_table.md` **§一** 加模块行（模块名 / 通道 / 正文路径 / 覆盖场景）
+4. `routing_table.md` **§二** 加触发词行——这一步最容易被忘，也是最容易静默失效的
+5. 建 `references/tactics.md` 并在正文加指针（可选，但新模块建议一开始就有）
+6. `node scripts/verify.mjs` → 全绿再提交
 
 **改 description**：先数一下字符数。常驻技能每加一个字，全场每个请求都多一个字。
 

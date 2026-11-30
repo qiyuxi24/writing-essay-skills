@@ -1,6 +1,6 @@
 # 安装
 
-> 本套件按"套件"设计：**`writing-hub` 与九个模块需安装到同一 skills 根目录**，
+> 本套件按"套件"设计：**`writing-hub` 与全部模块需安装到同一 skills 根目录**，
 > 模块间的跨目录引用（`../writing-hub/...`）才能生效。缺模块不会报错，但对应
 > 路由会退化为门面的通用闸门。
 
@@ -29,7 +29,7 @@ node scripts/install.mjs --dest "D:\some\skills" --dry-run
 
 ## 手动安装
 
-把十个目录（`writing-hub` + 九个模块）复制到目标 skills 根目录即可：
+把全部目录（`writing-hub` + 各模块）复制到目标 skills 根目录即可：
 
 - **豆包**：`C:\Users\<用户名>\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.skills\`
 - **WorkBuddy**：`C:\Users\<用户名>\.workbuddy\skills\`
@@ -71,5 +71,5 @@ DSH 环境下有个更快的办法：在 `~/.dsh/skills/` 下建一个临时探�
 
 ## 卸载
 
-删掉那十个目录即可。个人数据（`~/.workbuddy/essay_writing_profile.md`、
+删掉安装进去的那些目录即可。个人数据（`~/.workbuddy/essay_writing_profile.md`、
 `writing_styles/`、`routing_memory.md`）不在 skills 目录里，不受影响。

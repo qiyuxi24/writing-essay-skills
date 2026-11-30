@@ -1,7 +1,7 @@
 # Writing Skills — 中文写作 Skill 套件
 
 > 一套可独立安装、按场景路由的写作 Skill 套件。核心是 **writing-hub 总控** +
-> **九个文体模块**，与各平台的官方写作 Skill **互补共存**：官方能干的直接路由过去，
+> **各文体模块**（见下方结构树），与各平台的官方写作 Skill **互补共存**：官方能干的直接路由过去，
 > 本套件只做它擅长的——观点深度 + 反 AI 腔 + 个性化。
 
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -85,7 +85,7 @@ writing-essay-skills/
 
 每条经验必须写全五个字段：**场景 / 做法 / 为什么 / 来源 / 验证**。
 ode scripts/verify.mjs
-会逐条检查，缺字段直接报错。当前九个模块共 74 条经验。
+会逐条检查，缺字段直接报错。当前各模块共 74 条经验。
 
 **它为什么不会失控**：只追加不重写（纠错标注"修正"，被取代的写"替代：<旧标题>"），
 单文件超过 120 行就按子场景拆分。想知道一条经验该不该进仓库，看它属于哪一类：
@@ -103,7 +103,7 @@ cd writing-essay-skills
 node scripts/install.mjs --target workbuddy   # 或 doubao / claude / dsh
 ```
 
-十个目录必须装进**同一个** skills 根目录，跨目录引用才成立。各平台细节、
+全部目录必须装进**同一个** skills 根目录，跨目录引用才成立。各平台细节、
 只装部分模块、卸载、以及「装完技能没出现」怎么办，见
 [`docs/install.md`](docs/install.md)。
 

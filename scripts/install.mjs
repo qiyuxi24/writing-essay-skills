@@ -2,7 +2,7 @@
 /**
  * install.mjs — 把套件安装到某个平台的 skills 根目录
  *
- * 为什么需要它：本套件是"成套"的，十个目录必须装进同一个 skills 根，
+ * 为什么需要它：本套件是"成套"的，全部目录必须装进同一个 skills 根，
  * 模块间的 `../` 相对引用才成立。手工复制容易漏目录、容易把旧副本覆盖掉。
  *
  * 用法：
@@ -138,7 +138,7 @@ if (DRY) {
   console.log(`完成：安装 ${installed} 个模块${backedUp > 0 ? `，备份 ${backedUp} 个旧副本到 ${backupRoot}` : ''}。`)
   console.log('')
   console.log('提示：')
-  console.log('  · 十个目录必须在同一个 skills 根目录下，跨目录引用才成立')
+  console.log(`  · ${modules.length} 个目录必须在同一个 skills 根目录下，跨目录引用才成立`)
   console.log('  · 装完若 skill 未立即出现，是技能目录监听的刷新延迟，等一会儿或重启会话')
   console.log('  · 个人档案 / 风格 / 路由记忆都在 ~/.workbuddy/ 下，不受覆盖影响')
   console.log('  · 装完先跑 node scripts/verify.mjs，它检查的是仓库契约不是安装结果')
