@@ -11,6 +11,7 @@ disable-model-invocation: true
 
 > 共享件（用户档案、反 AI 腔、事实纪律、隐私审核）见
 > `../writing-hub/references/module_contract.md` §一。
+> 具体场景的做法见 `references/tactics.md`（按场景查，命中才细读）。
 
 ## 核心方法
 
@@ -79,6 +80,7 @@ disable-model-invocation: true
 ## 写作流程
 
 1. **问清岗位** — 目标公司、岗位、JD 原文。缺失就先问，不猜、不编 JD。
+   然后查 `references/tactics.md` 里有没有命中的场景（行业、身份、材料类型）。
 2. **盘素材** — 从用户档案与追问中收集经历，每段按 STAR 补齐；补不齐的
    要素标出来问用户，不要用"参与""协助"含糊过去。
 3. **排顺序** — 按 JD 前 3 条要求排序，把最匹配的经历放前 1/3。

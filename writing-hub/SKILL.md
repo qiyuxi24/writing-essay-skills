@@ -84,6 +84,17 @@ description: "写作总控。判文体与平台，按五阶段流水线（判体
 按 `references/routing_memory.md` 写入 `~/.workbuddy/routing_memory.md`，并一句话
 告知"已记住"。用户只是换话题、或对内容不满意，**都不算路由纠正**，不要记。
 
+### 收尾 — 做法被纠正时记一笔
+
+用户纠正的是**做法**而不是路由（"简历别写自我评价""这个开头太软了"），按
+`references/experience_layer.md` 判断该记到哪：
+
+- **这个用户的口味** → `~/.workbuddy/writing_styles/`（个人风格，不进仓库）
+- **这类文体的规律** → 目标模块的 `references/tactics.md`（通用经验，进仓库）
+
+分不清就问一句"这是你个人的偏好，还是你觉得这类都该这样"。**没有用户确认就
+不记**——模型自己觉得"这样更好"不算经验，写进去只会污染经验库。
+
 ## 三档轻重
 
 | 档 | 触发 | 跑哪些阶段 | 交付 |
@@ -105,6 +116,7 @@ description: "写作总控。判文体与平台，按五阶段流水线（判体
 | `references/user_profile_template.md` | 用户写作身份档案模板（轻量版/完整版） |
 | `references/style_template.md` | 专属写作风格系统（多风格并存、按文体绑定） |
 | `references/privacy_review.md` | 隐私审核流程与规则 |
+| `references/experience_layer.md` | **经验往哪加**：什么算经验、条目格式、追加规则 |
 
 ## 本地私有文件（不进仓库）
 

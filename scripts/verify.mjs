@@ -30,6 +30,7 @@ const BUDGET = {
 const MAX_LINES = {
   module: 150,
   hub: 160,
+  tactics: 120,
 }
 
 /** 每个模块必须具备的二级标题，且 Verify 必须在 Do not 之前、两者必须在文末 */
@@ -316,6 +317,78 @@ if (existsSync(join(ROOT, 'package.json'))) {
     fail('CHANGELOG.md', `没有当前版本号 ${pkgVersion} 的条目`)
   } else {
     pass('repo', `版本号 ${pkgVersion} 与 CHANGELOG 一致`)
+  }
+}
+
+/* ---------- 检查 9：经验层 ---------- */
+
+/**
+ * 经验层（references/tactics.md）是追加式容器，格式不统一就会退化成随笔集。
+ * 这里强制三件事：
+ *   1. 有 tactics.md 的模块，正文必须有一句指针——否则文件存在但没人读
+ *   2. 每条经验必须是 `### 标题` + 五个字段（场景/做法/为什么/来源/验证）
+ *   3. 单文件 ≤ MAX_LINES.tactics 行
+ */
+const TACTIC_FIELDS = ['场景', '做法', '为什么', '来源', '验证']
+
+let tacticsCount = 0
+let tacticsEntries = 0
+for (const m of modules) {
+  const tp = join(ROOT, m.dir, 'references', 'tactics.md')
+  if (!existsSync(tp)) continue
+  tacticsCount++
+
+  const txt = readFileSync(tp, 'utf8')
+  const tlines = txt.split(/\r?\n/).length
+  if (tlines > MAX_LINES.tactics) {
+    fail(m.dir, `references/tactics.md ${tlines} 行，超出上限 ${MAX_LINES.tactics} 行（按子场景拆分）`)
+  }
+
+  // 正文指针
+  if (!/references\/tactics\.md/.test(m.body)) {
+    fail(m.dir, '有 references/tactics.md，但 SKILL.md 正文没有指向它的指针（文件存在也不会被读）')
+  }
+
+  // 条目字段
+  const entries = []
+  let cur = null
+  for (const line of txt.split(/\r?\n/)) {
+    const h = line.match(/^###\s+(.+?)\s*$/)
+    if (h) { if (cur) entries.push(cur); cur = { title: h[1], fields: [] }; continue }
+    if (/^##\s+/.test(line) && cur) { entries.push(cur); cur = null; continue }
+    if (!cur) continue
+    const f = line.match(/^-\s+\*\*(.+?)\*\*/)
+    if (f) cur.fields.push(f[1])
+  }
+  if (cur) entries.push(cur)
+
+  if (entries.length === 0) {
+    fail(m.dir, 'references/tactics.md 没有任何 `### 条目`（空文件不如删掉）')
+  }
+  for (const e of entries) {
+    tacticsEntries++
+    const missing = TACTIC_FIELDS.filter((f) => !e.fields.includes(f))
+    if (missing.length > 0) {
+      fail(m.dir, `经验条目「${e.title}」缺少字段：${missing.join('、')}（见 references/experience_layer.md §三）`)
+    }
+  }
+}
+if (tacticsCount > 0) {
+  pass('repo', `经验层 ${tacticsCount} 个模块、${tacticsEntries} 条经验，字段齐全`)
+}
+
+/* ---------- 检查 10：经验层规则被引用 ---------- */
+
+const contractPath = join(ROOT, 'writing-hub', 'references', 'module_contract.md')
+const experiencePath = join(ROOT, 'writing-hub', 'references', 'experience_layer.md')
+if (!existsSync(experiencePath)) {
+  fail('writing-hub', '缺少 references/experience_layer.md（经验往哪加的规则）')
+} else if (existsSync(contractPath)) {
+  const ct = readFileSync(contractPath, 'utf8')
+  if (!ct.includes('experience_layer.md')) {
+    fail('module_contract.md', '没有指向 experience_layer.md（模块不知道经验该往哪加）')
+  } else {
+    pass('repo', '经验层规则已接入模块契约')
   }
 }
 

@@ -12,13 +12,18 @@
 |---|---|---|
 | 写作前 | 用户档案（缺则询问是否建档，拒绝就继续） | `../writing-hub/references/user_profile_template.md` |
 | 写作前 | 路由记忆（存在才读，不存在跳过） | `../writing-hub/references/routing_memory.md` |
+| 写作前 | 本模块经验库（存在才读，按「场景」命中才细读） | `references/tactics.md` |
 | 写作中 | 跨文体质量闸门（三层原则、反 AI 腔、事实纪律、标点） | `../writing-hub/references/core_principles.md` |
 | 需要细节时 | 反 AI 腔完整指南 | `../writing-hub/references/anti_ai_voice.md` |
 | 交付前 | 隐私审核 | `../writing-hub/references/privacy_review.md` |
 | 需要判断阶段时 | 五阶段流水线与轻重档 | `../writing-hub/references/writing_pipeline.md` |
+| 用户纠正做法时 | 经验层规则（什么算经验、怎么记） | `../writing-hub/references/experience_layer.md` |
 
 前提是模块目录与 `writing-hub` 装在同一个 skills 根目录下。**缺模块时不要假装
 读过它的正文。**
+
+> **这张表是清单，不是建议。** 标「写作前」的三项在动笔之前读完再动手；标
+> 「交付前」的在给出成稿之前读。跳过了就在交付时说明跳了哪一项、为什么。
 
 ## 二、模块正文的标准骨架
 
@@ -88,7 +93,8 @@ story-writing 的「八种故事模板」），但**这四节不能缺、不能�
 |---|---|
 | 模块 `SKILL.md` | 150 行 |
 | `writing-hub/SKILL.md`（门面，含模块表） | 160 行 |
-| `references/*.md` | 无硬限，但 >300 行必须加目录 |
+| `references/tactics.md`（经验库） | 120 行，超了按子场景拆 |
+| 其它 `references/*.md` | 无硬限，但 >300 行必须加目录 |
 
 **为什么是 150 而不是 120。** 120 这个数字来自参考仓库 `surendranb/writing-skills`，
 但那边每个模块只覆盖一个窄技法（如 `de-ai` 63 行、`plain-language` 60 行）。
@@ -97,3 +103,23 @@ story-writing 的「八种故事模板」），但**这四节不能缺、不能�
 
 150 行的依据是**"模型会完整读完"**这条真实约束，不是从别处抄的数字。超了就说明
 该拆 reference 了：先看「核心方法」里有没有超过一屏的清单或词表可以外置。
+
+## 七、可扩展性：经验往哪加
+
+方法会稳定，经验会一直长。**正文只放方法，经验进 `references/tactics.md`。**
+
+| 想加的东西 | 加在哪 | 判据 |
+|---|---|---|
+| 这个文体永远该这么做 | `SKILL.md` 正文 | 不会因为行业/平台/用户变化而失效 |
+| 某种情况下这样做 | `references/tactics.md` | 有明确场景，换个场景就不适用 |
+| 一次性的细节（词表、模板、平台差异） | 其它 `references/*.md` | 需要时才读，不是每次都读 |
+
+**正文为什么不能承载经验**：经验是追加式的，正文是结构化的。往正文塞经验，要么
+挤掉方法，要么撞 150 行上限；而且正文每加一行，所有加载这个模块的对话都多付一次。
+经验层的完整规则见 `../writing-hub/references/experience_layer.md`。
+
+模块正文对经验层只需一句话指针：
+
+```
+> 具体场景的做法见 `references/tactics.md`（按场景查，命中才细读）。
+```

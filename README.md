@@ -39,6 +39,7 @@ writing-essay-skills/
 ├── campus-writing/         # 校园行政文案 ·按需
 ├── course-report/          # 课程报告（思政/读书/论文/大作业）·按需
 ├── english-writing/        # 英文写作与润色 ·按需
+├── */references/tactics.md # 各模块的经验库（越用越厚，见下）
 ├── scripts/                # verify.mjs 门禁 / install.mjs 安装器
 ├── template/SKILL.md       # 新模块骨架
 ├── docs/                   # install.md / personalize.md
@@ -71,6 +72,28 @@ writing-essay-skills/
 
 备料阶段的**素材卡**是五栏（已核实 / 待核实 / 场景 / 引语 / 类比），一次性产物、
 不落库，检索预算按档位卡死（0 / 5 / 15 次）。铁律：**待核实项不许当事实写进正文**。
+
+## 经验层：越用越准
+
+方法会稳定，经验会一直长。所以**正文只放方法，经验进各模块的 eferences/tactics.md**。
+
+| 想加的东西 | 加在哪 | 判据 |
+|---|---|---|
+| 这个文体永远该这么做 | SKILL.md 正文 | 不会因行业、平台、用户变化而失效 |
+| 某种情况下这样做 | eferences/tactics.md | 有明确场景，换个场景就不适用 |
+| 词表、模板、平台差异 | 其它 eferences/*.md | 需要时才读，不必每次读 |
+
+每条经验必须写全五个字段：**场景 / 做法 / 为什么 / 来源 / 验证**。
+ode scripts/verify.mjs
+会逐条检查，缺字段直接报错。当前九个模块共 74 条经验。
+
+**它为什么不会失控**：只追加不重写（纠错标注"修正"，被取代的写"替代：<旧标题>"），
+单文件超过 120 行就按子场景拆分。想知道一条经验该不该进仓库，看它属于哪一类：
+
+- 进仓库：eferences/tactics.md —— 换个人写同一个文体也成立
+- 不进仓库：~/.workbuddy/writing_styles/*.md —— 只是你自己的口味
+
+规则全文在 [writing-hub/references/experience_layer.md](writing-hub/references/experience_layer.md)。
 
 ## 安装
 

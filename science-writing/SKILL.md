@@ -10,6 +10,7 @@ disable-model-invocation: true
 
 > 共享件（用户档案、反 AI 腔、事实纪律、隐私审核）见
 > `../writing-hub/references/module_contract.md` §一。
+> 具体场景的做法见 `references/tactics.md`（按场景查，命中才细读）。
 
 ## 核心方法
 
@@ -78,6 +79,7 @@ disable-model-invocation: true
 ## 写作流程
 
 1. **锁定对象** — 读者是谁（零基础 / 高中水平 / 学过但忘了）。不确定就问。
+   然后查 `references/tactics.md` 有没有命中的场景（读者水平、题材、表达陷阱）。
 2. **拆解概念** — 把要讲的机制拆成 2-4 个原子概念，排序。
 3. **配类比** — 每个概念配一个生活化类比，先自检是否误导（见原则三）。
 4. **搭骨架** — 反常识开场 → 逐个概念（类比→机制→边界）→ 收束（可带走的画面）。

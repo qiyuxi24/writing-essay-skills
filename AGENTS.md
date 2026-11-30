@@ -19,6 +19,7 @@ writing-essay-skills/
 │   ├── install.md            # 各平台安装细节、只装部分模块、更新
 │   └── personalize.md        # 身份档案 / 专属风格 / 路由记忆 / 隐私审核
 ├── template/SKILL.md         # 新模块骨架，复制它开始
+├── template/references/tactics.md  # 经验库骨架
 ├── scripts/
 │   ├── verify.mjs            # 门禁：契约检查，退出码 0/1
 │   └── install.mjs           # 安装：备份旧副本后复制到 skills 根
@@ -43,6 +44,7 @@ writing-essay-skills/
 | 什么场景用哪个模块 | `writing-hub/references/routing_table.md` |
 | 写作分几步、每步交什么卡 | `writing-hub/references/writing_pipeline.md` |
 | 模块正文必须长什么样 | `writing-hub/references/module_contract.md` |
+| 新经验往哪加、怎么记 | `writing-hub/references/experience_layer.md` |
 | 怎么装、装哪里 | `README.md` → `docs/install.md` |
 | 怎么改自己的风格 / 路由习惯 | `docs/personalize.md` |
 | 以前改过什么 | `CHANGELOG.md` |
@@ -71,6 +73,38 @@ writing-essay-skills/
 
 判据只有一条：**高频且需要模型主动想起它 → 自动；低频或与别人抢触发 → 按需**。
 常驻预算总共 300 字符，加一条自动通道的 description 就要从别处挪出空间。
+
+### 常驻预算的分配政策
+
+300 字符是硬上限，**不是目标**。当前占用 295，只剩 5 字符，所以新增自动通道模块
+必须先做减法。按下面顺序挪空间，不要一上来就调阈值：
+
+1. **先看现有 description 有没有可删的**。三要素（做什么/何时用/不做什么）里，
+   「做什么」常与模块名重复（`essay-writing` 里不必再解释"写作"），先删这类冗余。
+2. **再问新模块是不是真需要自动通道**。判据是「用户不提，模型会不会主动想起它」。
+   多数文体模块的答案是"不会"——用户说"帮我写简历"时，`/job-writing` 和门面路由
+   都能到达，不需要常驻。
+3. **最后才考虑把某个自动模块降级为按需**。降级的代价是用户必须知道模块名，
+   所以只降级「用户本来就会点名」的那些。
+4. **不要为了提高阈值去改 `BUDGET.totalAuto`**。那个数字是模型注意力成本的经验值，
+   改它等于把问题藏起来。
+
+## 经验层（可扩展性）
+
+方法会稳定，经验会一直长。**正文只放方法，经验进 `references/tactics.md`。**
+
+| 想加的东西 | 加在哪 | 判据 |
+|---|---|---|
+| 这个文体永远该这么做 | `SKILL.md` 正文 | 不会因行业/平台/用户变化而失效 |
+| 某种情况下这样做 | `references/tactics.md` | 有明确场景，换场景就不适用 |
+| 一次性的细节（词表、模板、平台差异） | 其它 `references/*.md` | 需要时才读，不是每次都读 |
+
+每条经验强制五个字段：**场景 / 做法 / 为什么 / 来源 / 验证**，缺字段 `verify`
+会报错。规则全文见 `writing-hub/references/experience_layer.md`。
+
+**关键区分**：`tactics.md` 进仓库（通用经验，别人也能用）；
+`~/.workbuddy/writing_styles/` 不进仓库（个人口味）。搞混的后果是把个人口味推给
+所有用户，或者把通用经验锁在自己机器上。
 
 ## 动手之前
 

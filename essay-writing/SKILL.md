@@ -10,7 +10,8 @@ description: "中文议论文、观点文、社会评论：知乎回答、公众
 而不是四平八稳的"有人说 X，有人说 Y"。
 
 > 共享件（用户档案、反 AI 腔、事实纪律、隐私审核）见
-> `../writing-hub/references/module_contract.md` §一。写作前加载档案，交付前过闸门。
+> `../writing-hub/references/module_contract.md` §一。
+> 具体场景的做法见 `references/tactics.md`（按场景查，命中才细读）。写作前加载档案，交付前过闸门。
 
 ## 核心方法
 
@@ -55,6 +56,7 @@ description: "中文议论文、观点文、社会评论：知乎回答、公众
 
 1. **分析话题 + 检测平台** — 判断文体、目标读者、核心命题。平台检测规则见
    `references/platform_adaptation.md`（触发词 → 知乎/公众号/小红书/抖音，默认知乎）。
+   然后查 `references/tactics.md` 有没有命中的场景（开篇、论证、平台、语言）。
 2. **备料** — 优先级：用户档案真实场景 > 可验证公开场景 > 构造场景。
    数据纪律：用户数据 → 联网搜索（机构+样本+年份）→ 诚实标注缺口。绝不编造。
    统计铁律见 `../writing-hub/references/core_principles.md` §三。

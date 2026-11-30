@@ -71,5 +71,5 @@ DSH 环境下有个更快的办法：在 `~/.dsh/skills/` 下建一个临时探�
 
 ## 卸载
 
-删掉那九个目录即可。个人数据（`~/.workbuddy/essay_writing_profile.md`、
+删掉那十个目录即可。个人数据（`~/.workbuddy/essay_writing_profile.md`、
 `writing_styles/`、`routing_memory.md`）不在 skills 目录里，不受影响。

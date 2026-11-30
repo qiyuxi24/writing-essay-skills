@@ -9,6 +9,10 @@ description: "做什么（一句）。何时用（触发词）。不做什么。
 > 然后填下面四节。四节名字与顺序固定，`Verify` 与 `Do not` 必须在文末。
 > 写法规范见 `../writing-hub/references/module_contract.md`。
 
+> 共享件（用户档案、反 AI 腔、事实纪律、隐私审核）见
+> `../writing-hub/references/module_contract.md` §一。
+> 具体场景的做法见 `references/tactics.md`（按场景查，命中才细读）。
+
 ## 核心方法
 
 这个文体/能力为什么这么写。原则、心智模型、最容易搞错的地方。
@@ -16,9 +20,15 @@ description: "做什么（一句）。何时用（触发词）。不做什么。
 不要在这里堆清单——超过一屏的清单、词表、模板库外置到 `references/`，
 并在正文写清**什么时候**去读它。
 
+**经验不要写在这里。** 会随行业/平台/用户变化而失效的具体做法，进
+`references/tactics.md`（见 `../writing-hub/references/experience_layer.md`）。
+正文只放不会失效的方法。
+
 ## 写作流程
 
 按顺序的步骤，每步可执行。写"先做 A，再做 B"，不写"注意质量"。
+
+第 1 步之后加一句：查 `references/tactics.md` 有没有命中的场景。
 
 ## Verify
 
