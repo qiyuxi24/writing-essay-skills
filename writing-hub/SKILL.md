@@ -65,6 +65,29 @@ description: "写作总控。判断文体并分发到七个写作模块（议论
    - "英文"/"英语"/"email"/"essay（学术）" → english-writing（按需）
 3. **完全模糊** → 默认按议论文处理（essay-writing），并在交付前与用户确认
 
+### Step 1.5 — 查路由记忆
+
+读 `~/.workbuddy/routing_memory.md`（不存在则跳过，不要因此报错或新建空文件）。
+按 `references/routing_memory.md` 的规则匹配：
+
+- 命中「排除」→ 强制不路由到该模块
+- 命中「偏好」且 `确认次数 >= 2` → 按偏好路由，交付时一句话说明
+- 命中「偏好」但 `确认次数 == 1` → 不自动改，交付时问一句要不要沿用
+
+记忆**永远不能覆盖用户本轮明确说的话**。
+
+### Step 1.6 — 加载写作风格
+
+看 `~/.workbuddy/writing_styles/` 是否有 `.md` 文件：
+
+- 用户点名了风格 → 精确匹配文件名加载
+- 用户描述了想要的风格 → 按 `references/style_template.md` 现场生成，
+  **先给用户看 frontmatter + 语气/句法/禁用三节，确认后再落盘**
+- 用户没提风格 → **不加载任何风格文件**，按模块默认。不要自作主张挑一个套上
+
+风格只在通用闸门之内调整语气句法，冲突时以反 AI 腔铁律、事实纪律、隐私审核为准。
+完整规则见 `references/style_template.md`。
+
 ### Step 2 — 路由
 
 - **自动通道模块** → 调 `skill` 工具加载，按其完整流程执行
@@ -99,15 +122,33 @@ description: "写作总控。判断文体并分发到七个写作模块（议论
 - 用户要求飞书文档 / 其他载体时，按平台 Skill 流程交付
 - 交付前跑对应模块的检查清单
 
+### Step 6 — 路由被纠正时记一笔
+
+用户明确说"不对，我要的是 X"、中途打断换模块、或直接打 `/模块名` 覆盖判断时，
+按 `references/routing_memory.md` 写入 `~/.workbuddy/routing_memory.md`，并一句话
+告知"已记住"。用户只是换话题、或对内容不满意，**都不算路由纠正**，不要记。
+
 ## 核心引用（本 Skill 目录内）
 
 | 文件 | 内容 |
 |------|------|
 | `references/routing_table.md` | 完整路由判定表（文体 × 平台 → 目标） |
+| `references/routing_memory.md` | 按使用习惯调整路由（约定式记忆，非自动学习） |
 | `references/core_principles.md` | 三层写作原则 + 通用质量闸门 |
 | `references/anti_ai_voice.md` | 反 AI 腔完整指南（致命/中级/低级/标点/场景分级五层） |
 | `references/user_profile_template.md` | 用户写作身份档案模板（轻量版/完整版） |
+| `references/style_template.md` | 专属写作风格系统（多风格并存、按文体绑定） |
 | `references/privacy_review.md` | 隐私审核流程与规则 |
+
+## 本地私有文件（不进仓库）
+
+| 路径 | 作用 |
+|------|------|
+| `~/.workbuddy/essay_writing_profile.md` | 你是谁：身份、素材、禁区 |
+| `~/.workbuddy/writing_styles/*.md` | 你怎么写：可多份风格，按文体绑定 |
+| `~/.workbuddy/routing_memory.md` | 路由偏好：纠正过什么、排除什么 |
+
+三个文件都**允许不存在**，缺失时按默认走，不报错、不擅自创建。
 
 ## 边界
 

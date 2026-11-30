@@ -26,3 +26,7 @@ dist/
 
 # User profile (contains personal info — never commit)
 essay_writing_profile.md
+routing_memory.md
+
+# Personal writing styles (local only)
+writing_styles/
