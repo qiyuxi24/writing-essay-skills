@@ -1,6 +1,7 @@
 ---
 name: job-writing
-description: "求职材料写作 Skill。产出简历（中英文）、求职信/cover letter、自我介绍（求职/面试用）、面试问答准备、职业规划陈述、实习申请材料。核心原则：用具体证据替代空泛形容词（'良好的沟通能力'是废话，'组织了100人活动'是证据）、STAR 结构化经历、反 AI 腔与个性化。当用户要求写简历、求职信、cover letter、自我介绍（求职）、面试准备、职业规划时使用。由 writing-hub 路由触发，也可直接触发。"
+description: "求职材料：简历、求职信/cover letter、自我介绍、面试问答、职业规划。证据替代形容词 + STAR。只接受显式调用（/job-writing）。"
+disable-model-invocation: true
 ---
 
 # Job-Writing — 求职材料写作

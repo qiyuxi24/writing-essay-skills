@@ -1,6 +1,7 @@
 ---
 name: campus-writing
-description: "校园行政文案写作 Skill。覆盖班级/学生会/社团/校级事务的常用文案：通知、请示、函件、工作总结、活动方案、倡议书、申请（学生事务）、会议纪要。核心原则：公文格式规范 + 内容具体化（不堆砌套话）+ 语气正式但不说教。当用户要求写通知、请示、函、工作总结、活动方案、倡议书、学生会/班级事务文案时使用。由 writing-hub 路由触发，也可直接触发。不适合：求职材料（job-writing）、观点文章（essay-writing）、正式法律文书（doubao-contract-*）。"
+description: "校园行政文案：通知、请示、函件、工作总结、活动方案、倡议书、学生事务申请。公文格式 + 六要素 + 去套话。只接受显式调用（/campus-writing）。"
+disable-model-invocation: true
 ---
 
 # Campus-Writing — 校园行政文案写作
@@ -120,5 +121,5 @@ description: "校园行政文案写作 Skill。覆盖班级/学生会/社团/校
 
 - 涉及校级正式红头文件/重大事项，建议用户以学校规范为准（本 Skill 给结构，
   不替代学校模板与审批流程）
-- 不写学术材料（论文走 doubao-academic-*）
+- 不写学术材料（论文不在本套件范围，语言层可走 `english-writing`）
 - 事实缺失时先问，不编造时间地点人名

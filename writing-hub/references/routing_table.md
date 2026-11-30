@@ -1,6 +1,11 @@
 # Routing Table — 写作路由判定表
 
 > 本表是 writing-hub 的完整路由依据。判定顺序：**文体关键词 > 平台关键词 > 默认**。
+>
+> **通道说明**：`essay-writing` 与 `transcript-writing` 常驻会话 catalog，可直接
+> 调 `skill` 工具；其余五个模块设了 `disable-model-invocation: true`，不进 catalog，
+> 加载方式是 `read ../<模块>/SKILL.md`，或由用户打 `/<模块名>`。两条路都能拿到
+> 完整正文，区别只在是否占用每轮请求的常驻 token。
 
 ## 一、按文体路由
 
@@ -8,21 +13,22 @@
 |-------------------|------|---------|
 | 议论文、观点文、社会评论、时评、深度长文、看法、如何看待 | 议论文/观点 | `essay-writing` |
 | 知乎回答、知乎体、回答、答题 | 知乎回答 | `essay-writing` |
+| 录音逐字稿、播客文字稿、访谈文本、对话记录转文章、整理成精辟文章、转成博客文章 | 逐字稿成文 | `transcript-writing` |
 | 科普、讲原理、通俗解释、费曼、给非专业的人讲清楚 | 科普 | `science-writing` |
 | 用故事写、讲个经历、叙事、真实例子、故事型回答 | 故事 | `story-writing` |
 | 公众号文章、推文、微信长文、10w+、要能传播 | 公众号 | `essay-writing`（观点/传播两模式） |
-| 小红书笔记、RED、笔记、种草 | 小红书 | `essay-writing`（观点向）或 `doubao-newmedia-writing`（带货/种草向） |
-| 抖音脚本、口播、短视频文案 | 抖音 | `essay-writing`（观点口播）或 `doubao-newmedia-writing`（带货/剧情向） |
+| 小红书笔记、RED、笔记、种草 | 小红书 | `essay-writing`（观点向）或 `doubao-newmedia-writing`（带货/种草向，存在时） |
+| 抖音脚本、口播、短视频文案 | 抖音 | `essay-writing`（观点口播）或 `doubao-newmedia-writing`（带货/剧情向，存在时） |
 | 简历、求职信、cover letter、自我介绍（求职）、面试问答、职业规划陈述 | 求职材料 | `job-writing` |
 | 通知（行政）、请示、函件、申请（行政/学生）、工作总结、活动方案、倡议书 | 校园行政 | `campus-writing` |
 | 英文邮件、英文自我介绍、英文润色、英语作文批改、英语教学材料 | 英文写作 | `english-writing` |
-| 学术论文、科研写作、期刊投稿 | 学术 | 官方 `doubao-academic-polish` / `doubao-academic-researcher` |
-| 论文润色、语法修改、表达提升 | 学术润色 | 官方 `doubao-academic-polish`（中文）或本套件 `english-writing`（英文） |
-| 母稿改写、一稿多发、多平台改写 | 改写 | 官方 `doubao-multiplatform-rewrite` |
-| 去 AI 味、别像 AI 写的、说人话、审稿 | 润色 | 本套件反 AI 腔闸门（含场景分级）或官方 `doubao-human-signal` |
-| 小说、网文、故事创作、爽文 | 虚构 | 官方 `doubao-novel-writing`（**不在本套件范围**；ima 的 novel-webstory 同归此处） |
-| 短剧、微电影剧本 | 虚构 | 官方 `doubao-creative-drama`（**不在本套件范围**） |
-| 手册、白皮书、书籍、长报告 | 长文档 | 官方 `doubao-book-writer`（**不在本套件范围**） |
+| 学术论文、科研写作、期刊投稿 | 学术 | 装了豆包官方 `doubao-academic-*` 则路由过去，否则用 `english-writing` 处理语言层，内容与结构如实说明不覆盖 |
+| 论文润色、语法修改、表达提升 | 学术润色 | 中文走本套件反 AI 腔闸门；英文走 `english-writing` |
+| 母稿改写、一稿多发、多平台改写 | 改写 | 装了 `doubao-multiplatform-rewrite` 则路由，否则按 `essay-writing` 的平台适配章节逐个改写 |
+| 去 AI 味、别像 AI 写的、说人话、审稿 | 润色 | 本套件反 AI 腔闸门（含场景分级） |
+| 小说、网文、故事创作、爽文 | 虚构 | **不在本套件范围**（ima 的 novel-webstory 同归此处） |
+| 短剧、微电影剧本 | 虚构 | **不在本套件范围** |
+| 手册、白皮书、书籍、长报告 | 长文档 | **不在本套件范围** |
 | 占卜、算卦、起卦 | 玄学 | **不路由**（非写作体系，ima 的 dayan-divination 保持 ima 内使用） |
 
 ## 二、平台判定（文体模糊时）
@@ -31,8 +37,8 @@
 |---------|---------|------|
 | "回答" / "问题" / "怎么看" | 知乎 | essay-writing |
 | "推文" / "公众号" / "微信长文" | 公众号 | essay-writing |
-| "笔记" / "小红书" / "RED" | 小红书 | essay-writing 或官方 newmedia |
-| "脚本" / "短视频" / "口播" | 抖音 | essay-writing 或官方 newmedia |
+| "笔记" / "小红书" / "RED" | 小红书 | essay-writing 或 `doubao-newmedia-writing`（存在时） |
+| "脚本" / "短视频" / "口播" | 抖音 | essay-writing 或 `doubao-newmedia-writing`（存在时） |
 | 多平台同时提及 | 主平台 + 文末附差异 | essay-writing |
 
 ## 三、混合需求处理
@@ -48,10 +54,13 @@
 
 1. 用户显式点名的 Skill / 平台 > 关键词推断
 2. 文体关键词 > 平台关键词
-3. 用户说"就用官方 skill" / "不要用这个套件" → 尊重用户选择，直接路由官方
+3. 用户说"就用某个 skill" / "不要用这个套件" → 尊重用户选择
 4. 路由不确定时，先问一句（一次性），不要猜
 
 ## 五、路由失败兜底
 
-- 目标 Skill 未安装 → 由 writing-hub 按其模块清单的核心方法直接执行（hub 自含
-  通用质量闸门，产出可接受但不保证模块级完整流程），并提示用户安装对应模块。
+- **模块目录不存在** → 由 writing-hub 按核心闸门直接执行，并明确告诉用户
+  缺哪个模块、装了能得到什么。不要假装读过不存在的正文。
+- **`skill` 工具报 "not available for model invocation"** → 目标模块是按需通道，
+  改用 `read ../<模块>/SKILL.md`，不要重试工具调用。
+- **平台自带 Skill 不存在** → 不要声称"复用官方"，按通用闸门做，说明能力缺口。

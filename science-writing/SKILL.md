@@ -1,6 +1,7 @@
 ---
 name: science-writing
-description: "知识科普体写作 Skill（费曼式：把硬知识讲出画面感）。覆盖原理讲解、概念科普、技术机制通俗化、写给非专业人士的解释。核心四原则：类比先于术语、一层一概念、精确但不晦涩、诚实标注边界。当用户说'科普''讲清楚XX的原理''给非专业的人解释XX''费曼一下''通俗解释'，或要把一个知识/概念/技术机制讲给外行听时使用。由 writing-hub 路由触发，也可直接触发。不适用于：观点论证文（essay-writing）、公众号传播文（essay-writing 公众号模式）、网文、求职材料。"
+description: "知识科普（费曼式）：把硬知识讲出画面感。类比先于术语、一层一概念、精确不晦涩、边界诚实。只接受显式调用（/science-writing）。"
+disable-model-invocation: true
 ---
 
 # Science-Writing — 知识科普体写作

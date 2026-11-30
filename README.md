@@ -1,8 +1,12 @@
 # Writing Skills — 中文写作 Skill 套件
 
 > 一套可独立安装、按场景路由的写作 Skill 套件。核心是 **writing-hub 总控** +
-> **六个文体模块**，与各平台的官方写作 Skill **互补共存**（官方能干的直接路由过去，
+> **七个文体模块**，与各平台的官方写作 Skill **互补共存**（官方能干的直接路由过去，
 > 本套件只做它擅长的：观点深度 + 反 AI 腔 + 个性化）。
+>
+> **v2.2 起采用双通道**：只有 `writing-hub`、`essay-writing`、`transcript-writing`
+> 常驻会话 catalog；其余五个模块设 `disable-model-invocation: true`，不进 catalog，
+> 靠 `/模块名` 或 hub 读取正文触发。常驻 description 从 2084 字符降到 264。
 
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -21,15 +25,15 @@
 writing-essey-skills/
 ├── README.md                       # 本文件（多平台安装说明）
 ├── LICENSE
-├── writing-hub/                    # 【总控】路由入口 + 跨文体核心资产
+├── writing-hub/                    # 【总控·自动通道】路由入口 + 跨文体核心资产
 │   ├── SKILL.md                    #   判断文体 → 路由 → 通用工作流
 │   └── references/
 │       ├── routing_table.md        #   完整路由判定表（文体×平台→目标）
 │       ├── core_principles.md      #   三层价值 + 反AI腔铁律 + 事实纪律
 │       ├── anti_ai_voice.md        #   反 AI 腔完整指南（四层正反例）
 │       ├── user_profile_template.md#   用户写作身份档案（轻量/完整版）
-│       └── privacy_review.md       #   隐私审核机制（强制）
-├── essay-writing/                  # 【模块】议论文/观点文（知乎/公众号/小红书/抖音）
+│       └── privacy_review.md       #   隐私审核机制
+├── essay-writing/                  # 【模块·自动通道】议论文/观点文（知乎/公众号/小红书/抖音）
 │   ├── SKILL.md                    #   三层原则 + 场景体 + 公众号爆款传播模式 + 18项检查
 │   ├── assets/example_article.md   #   示例文章（含技法标注）
 │   └── references/
@@ -37,39 +41,56 @@ writing-essey-skills/
 │       ├── structure_variants.md   #   对比/祛魅/悖论三种变体
 │       ├── thinking_toolkit.md     #   概念制造/生产者思维/脏词策略等
 │       └── platform_adaptation.md  #   知乎/公众号/小红书/抖音平台规则
-├── science-writing/                # 【模块】知识科普体（费曼式：类比先于术语）
-├── story-writing/                  # 【模块】知乎故事型回答（8种故事模板）
-├── job-writing/                    # 【模块】求职材料（简历/求职信/面试/自我介绍）
-├── campus-writing/                 # 【模块】校园行政文案（通知/请示/函/总结/方案）
-└── english-writing/                # 【模块】英文写作与润色（邮件/自我介绍/论文润色/中译英）
+├── transcript-writing/             # 【模块·自动通道】录音逐字稿 → 精辟长文
+│   ├── SKILL.md                    #   八步工作流：清洗→提炼→选型→成文→校审→交付
+│   ├── assets/example_conversion.md#   标杆文章技法标注 + 金句旅程示范
+│   └── references/
+│       ├── quality_standards.md    #   精辟文章十条质量标准（提炼自标杆文章）
+│       ├── transcript_cleanup.md   #   逐字稿清洗规则（删什么/留什么/纠错）
+│       ├── extraction.md           #   七类素材提炼清单（命题/论点/故事/数字/金句/类比/存疑）
+│       ├── framing_selection.md    #   结构选型（主题分层体 + 3 变体）
+│       └── quote_discipline.md     #   引语纪律与双语呈现
+├── science-writing/                # 【模块·按需通道】知识科普体（费曼式：类比先于术语）
+├── story-writing/                  # 【模块·按需通道】故事型回答（8种故事模板）
+├── job-writing/                    # 【模块·按需通道】求职材料（简历/求职信/面试/自我介绍）
+├── campus-writing/                 # 【模块·按需通道】校园行政文案（通知/请示/函/总结/方案）
+└── english-writing/                # 【模块·按需通道】英文写作与润色（邮件/自我介绍/论文润色/中译英）
 ```
+
+**两个通道的区别**：自动通道的模块常驻会话 catalog，模型能自己发现并调用；
+按需通道的模块不占常驻 token，要用户打 `/模块名`，或由 writing-hub 读取正文。
+两条路的产出质量一样，差别只在"谁先想到用它"。
 
 ## 安装（多平台）
 
-> 本套件按"套件"设计：**writing-hub 与模块需安装到同一 skills 根目录**，
-> 模块间的跨目录引用（`../writing-hub/...`）才能生效。
+> 本套件按"套件"设计：**writing-hub 与七个模块需安装到同一 skills 根目录**，
+> 模块间的跨目录引用（`../writing-hub/...`、`../essay-writing/...`）才能生效。
+> 缺模块不会报错，但对应路由会退化为 hub 的通用闸门。
 
 ### 豆包（Doubao）
 
 1. 克隆/下载本仓库
-2. 将 `writing-hub/`、`essay-writing/`、`science-writing/`、`story-writing/`、
-   `job-writing/`、`campus-writing/`、`english-writing/` **七个目录**复制到
+2. 将 `writing-hub/`、`essay-writing/`、`transcript-writing/`、`science-writing/`、
+   `story-writing/`、`job-writing/`、`campus-writing/`、`english-writing/`
+   **八个目录**复制到
    豆包 skills 根目录：
    `C:\Users\<用户名>\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.skills\`
    （macOS/Linux 对应 `~/.doubao/.../.skills/`）
-3. 在对话中触发：直接说需求（"写一篇知乎回答""帮我改简历""写个英文邮件"），
-   writing-hub 自动路由
+3. 在对话中触发：直接说需求（"写一篇知乎回答""把这段播客稿写成文章"），
+   writing-hub 自动路由；求职/公文/英文/科普/故事类用 `/模块名` 显式调用
 
 ### WorkBuddy
 
-1. 将七个 skill 目录复制到：`C:\Users\<用户名>\.workbuddy\skills\`（macOS/Linux 为
+1. 将八个目录（writing-hub + 七个模块）复制到：`C:\Users\<用户名>\.workbuddy\skills\`（macOS/Linux 为
    `~/.workbuddy/skills/`）
 2. 对话中可用 `@skill:writing-hub` 显式触发，或直接说需求自动触发
 
 ### 其他平台（Claude Code / Cursor 等）
 
 支持 `SKILL.md`（含 `name`/`description` frontmatter）的平台均可安装：
-将各 skill 目录放入平台约定的 skills 目录，保持七个目录在同一根目录即可。
+将各 skill 目录放入平台约定的 skills 目录，保持八个目录在同一根目录即可。
+`disable-model-invocation` 是 DSH / Claude Code 系的字段，不认它的平台会忽略
+该键，五个按需模块退化为普通 skill——功能不减，只是常驻 token 会回来。
 
 ### 只装部分模块？
 
@@ -83,24 +104,41 @@ writing-essey-skills/
 cd writing-essey-skills && git pull
 ```
 
-然后把更新后的七个目录重新复制到 skills 根目录。
+然后把更新后的八个目录重新复制到 skills 根目录。覆盖前先确认目标目录里没有
+你自己改过的版本（WorkBuddy 用户常在这里留旧副本）。
 
 ## 使用方式
 
 ### 自动路由（推荐）
 
-直接说需求，writing-hub 判断文体并路由：
+直接说需求，writing-hub 判断文体并路由。**自动通道**的两个模块模型能自己发现，
+其余五个走按需通道，由 hub 读正文或你打 `/模块名`：
 
 ```
-"帮我写一篇知乎回答：学历通胀是事实还是焦虑"     → essay-writing
-"给我讲清楚卷积神经网络是怎么工作的"             → science-writing
-"用故事写一个我大学选专业的经历"                 → story-writing
-"帮我写一封给嘉立创 AI 岗的求职信"               → job-writing
-"写一份班级秋游活动方案"                         → campus-writing
-"帮我把这段自我介绍改成英文"                     → english-writing
-"写一篇小红书种草笔记"                           → 路由到官方 doubao-newmedia-writing
-"帮我把这篇论文润色一下"                         → 路由到官方 doubao-academic-polish
+"帮我写一篇知乎回答：学历通胀是事实还是焦虑"     → essay-writing（自动）
+"把这份播客逐字稿整理成一篇精辟文章"             → transcript-writing（自动）
+"给我讲清楚卷积神经网络是怎么工作的"             → science-writing（按需）
+"用故事写一个我大学选专业的经历"                 → story-writing（按需）
+"帮我写一封给嘉立创 AI 岗的求职信"               → job-writing（按需）
+"写一份班级秋游活动方案"                         → campus-writing（按需）
+"帮我把这段自我介绍改成英文"                     → english-writing（按需）
+"写一篇小红书种草笔记"                           → essay-writing 观点向；装了官方 newmedia 才走它
+"帮我把这篇论文润色一下"                         → 英文走 english-writing；中文走反 AI 腔闸门
 ```
+
+### 显式调用（按需通道的唯一入口）
+
+五个按需模块不占常驻 catalog，直接在对话里打命令即可注入完整正文：
+
+```
+/job-writing      简历、求职信、面试问答
+/campus-writing   通知、请示、函件、活动方案
+/english-writing  英文邮件、润色、中译英
+/science-writing  科普、原理讲解
+/story-writing    故事型回答、经历叙事
+```
+
+命令要和 skill 名完全一致，且中间不能有别的字符粘着。
 
 ### 从 ima 迁移的 skill（v2.0.1）
 
@@ -130,28 +168,35 @@ cd writing-essey-skills && git pull
 档案是本地私有文件（仓库 .gitignore 已排除），不上传。**跳过建档 = 文章失去
 个人辨识度**。
 
-### 隐私审核（强制）
+### 隐私审核
 
-每次写作完成后，AI 会暂停，列出文章中使用的全部个人信息（🟢低/🟡中/🔴高），
-逐条请你确认"可以发布 / 需要修改 / 删除"。确认后才交付终稿。
+每次写作完成后，AI 会列出文章中使用的全部个人信息（🟢低/🟡中/🔴高），
+逐条确认"可以发布 / 需要修改 / 删除"，确认后才交付终稿。
+
+无人值守或自动任务里不能停：此时改为自行模糊化高风险项，交付时附
+「已处理项 + 建议复核项」两栏说明，不静默略过。
 
 ## 与官方 Skill 的边界（互补策略）
 
 | 场景 | 谁来做 | 原因 |
 |------|--------|------|
 | 知乎/公众号观点长文 | `essay-writing` | 深度+反AI腔是本套件强项 |
-| 小红书种草/带货笔记 | 官方 `doubao-newmedia-writing` | 完整新媒体创作流程+飞书交付 |
-| 学术论文 | 官方 `doubao-academic-*` | 专业学术管线 |
+| 小红书种草/带货笔记 | 装了官方 `doubao-newmedia-writing` 就用它 | 完整新媒体流程+飞书交付；没有则 `essay-writing` 观点向 |
+| 学术论文 | 装了官方 `doubao-academic-*` 就用它 | 专业学术管线；没有则英文走 `english-writing`，中文如实说明不覆盖 |
 | 求职材料 | `job-writing` | 官方无专门覆盖，STAR+证据法 |
 | 校园行政文案 | `campus-writing` | 官方无专门覆盖，公文模板化 |
 | 英文写作润色 | `english-writing` | 官方无专门覆盖，地道优先原则 |
-| 去 AI 味 | 官方 `doubao-human-signal` 或本套件闸门 | 双保险 |
-| 小说/短剧/书籍 | 官方对应 Skill | 本套件明确不做 |
+| 去 AI 味 | 本套件反 AI 腔闸门 | 官方 `doubao-human-signal` 存在时可叠加，作为双保险 |
+| 小说/短剧/书籍 | 官方对应 Skill（存在时） | 本套件明确不做 |
+
+> 「官方」指豆包平台的 `doubao-*` Skill。DSH 与 Claude Code 等环境默认没有它们，
+> 此时不要声称复用，直接说明本套件不覆盖该场景。
 
 ## 质量体系
 
 - **writing-hub**：跨文体公共检查（8 项）——价值增量、场景、事实、AI腔、标点、节奏、隐私
 - **essay-writing**：18 项文体检查——开篇出刀、反问、格言收束、场景体、禁词、标点纪律等
+- **transcript-writing**：十条质量标准——反差标题、素材背书、概要先行、主题分层、判断句节标题、双语金句、类比具象化、诚实标注、对话现场、元反思结尾 + 引语逐字核对
 - **science-writing**：费曼式检查——类比先行、一段一概念、精确不晦涩、边界诚实
 - **story-writing**：叙事检查——细节≥3、结论让读者自己得、真实纪律、隐私从严
 - **job-writing**：证据化检查——无形容词空转、STAR 完整、量化结果、岗位针对性
@@ -159,6 +204,32 @@ cd writing-essey-skills && git pull
 - **english-writing**：地道性检查——回译测试、冗余删除、语域匹配、学术限定
 
 ## 更新日志
+
+### v2.2.0 (2026-11-30)
+
+- **双通道架构**：`writing-hub`、`essay-writing`、`transcript-writing` 保持
+  model-invocable；`job-writing`、`campus-writing`、`english-writing`、
+  `science-writing`、`story-writing` 加 `disable-model-invocation: true`，
+  只走 `/模块名` 或 hub 读正文
+- 常驻 catalog 的 description 从 **2084 字符降到 264**（-87%），每轮请求都省
+- 八个 description 全部重写为路由导向的短句，路由规则从 description 收回正文，
+  不再与 `routing_table.md` 双份漂移
+- `writing-hub` 模块清单加「通道 / 正文路径」两列，明确按需模块的加载方式
+- 路由兜底改为三分支：模块缺失、`skill` 工具报 not available、平台自带 Skill 不存在
+- 隐私审核改为双模式：交互场景停下确认，无人值守场景自行处理并附复核清单
+- README 修正七/八目录矛盾；安装说明补通道差异与不认 `disable-model-invocation`
+  的平台会退化这一点
+
+### v2.1.0 (2026-09-12)
+
+- 新增 `transcript-writing`：录音逐字稿 → 精辟长文（播客/访谈/讲座）
+- 质量基准 = 用户指定的知乎标杆文章（思维萃取实验室《抵抗色情是最糟的打法》），
+  提炼为十条质量标准；复用 essay-writing 三层原则 + writing-hub 反 AI 腔/隐私审核
+- 八步工作流：输入识别（文本/音频转写）→ 清洗结构化 → 七类素材提炼 →
+  结构选型（主题分层体 + 单人/辩论/实操三变体）→ 保真成文 → 质量校审 → 隐私审核 → 交付
+- 引语纪律：原话逐字、归属明确、英文素材双语呈现（中文在前 + 英文原句）
+- 诚实标注：无出处数据 / 未定论研究 / 被证伪说法三类缺口三类标法
+- 路由表新增"逐字稿成文"文体；README 安装目录更新为八目录
 
 ### v2.0.1 (2026-09-11)
 

@@ -1,6 +1,7 @@
 ---
 name: story-writing
-description: "知乎故事型回答 / 叙事写作 Skill（把观点包装在个人经历中输出）。覆盖'用故事写''说一段经历''讲个故事'等叙事型需求，提供 8 种故事模板按话题自动匹配。与 essay-writing（观点/论证型）互补。当用户要求用故事回答、写真实经历、叙事型内容时使用。由 writing-hub 路由触发，也可直接触发。不适用于：观点/论证型回答（essay-writing）、网文爽文（doubao-novel-writing）、纯逻辑论证、数据堆砌、技术教程、正式公文。"
+description: "故事型回答与叙事写作：把观点藏进真实经历，8 种故事模板。结论让读者自己得，细节决定真实。只接受显式调用（/story-writing）。"
+disable-model-invocation: true
 ---
 
 # Story-Writing — 故事型回答写作
@@ -104,5 +105,5 @@ description: "知乎故事型回答 / 叙事写作 Skill（把观点包装在个
 ## 边界
 
 - 需要论证深度的题目 → 转 essay-writing（或两者结合：故事开场+观点推进）
-- 网文/爽文/虚构创作 → 路由 doubao-novel-writing
+- 网文/爽文/虚构创作 → 不在本套件范围，如实说明
 - 用户无真实经历且拒绝使用替代素材 → 建议改走观点型
