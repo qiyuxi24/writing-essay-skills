@@ -21,6 +21,7 @@
 | `story-writing` | 按需 | `../story-writing/SKILL.md` | 知乎故事型回答、叙事写作、经历分享 |
 | `job-writing` | 按需 | `../job-writing/SKILL.md` | 简历、求职信、自我介绍、面试问答、职业规划陈述 |
 | `campus-writing` | 按需 | `../campus-writing/SKILL.md` | 校园行政通知、申请、请示、函件、工作总结、活动方案 |
+| `course-report` | 按需 | `../course-report/SKILL.md` | 思政实践报告、读书报告/书评、课程论文、大作业 |
 | `english-writing` | 按需 | `../english-writing/SKILL.md` | 英文邮件、英文自我介绍、英文润色、英语教学材料 |
 
 平台自带 Skill（装了才有，不在本仓库内）：`doubao-newmedia-writing`（新媒体全流程）、
@@ -43,6 +44,7 @@
 | 抖音脚本、口播、短视频文案 | 抖音 | `essay-writing`（观点口播）或 `doubao-newmedia-writing`（带货/剧情向，存在时） |
 | 简历、求职信、cover letter、自我介绍（求职）、面试问答、职业规划陈述 | 求职材料 | `job-writing` |
 | 通知（行政）、请示、函件、申请（行政/学生）、工作总结、活动方案、倡议书 | 校园行政 | `campus-writing` |
+| 思政实践报告、社会实践报告、实习报告、读书报告、书评、读后感、课程论文、期末大作业、结课论文 | 课程报告 | `course-report` |
 | 英文邮件、英文自我介绍、英文润色、英语作文批改、英语教学材料 | 英文写作 | `english-writing` |
 | 写个 skill、做个技能、改这个 SKILL.md、审查技能、description 怎么写 | 技能创作 | `skill-authoring` |
 | 学术论文、科研写作、期刊投稿 | 学术 | 装了 `doubao-academic-*` 则路由过去，否则 `english-writing` 处理语言层，内容与结构如实说明不覆盖 |
@@ -72,6 +74,10 @@
   `essay-writing` 的用户档案场景。
 - **英文 + 观点**："用英文写一篇议论文" → 主路由 `essay-writing`（结构方法），
   语言规范由 `english-writing` 的英文质量标准把关。
+- **课程作业 + 思政**：思政实践报告路由 `course-report`，话语规范见该模块的
+  `references/sizheng_discourse.md`（反 AI 腔的例外区）。
+- **课程作业 + 学术**：课程论文走 `course-report`（有评分表、不需原创研究）；
+  期刊投稿走 `doubao-academic-*`（存在时）或如实说明不覆盖。
 
 ## 五、优先级冲突规则
 

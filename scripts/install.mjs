@@ -138,7 +138,7 @@ if (DRY) {
   console.log(`完成：安装 ${installed} 个模块${backedUp > 0 ? `，备份 ${backedUp} 个旧副本到 ${backupRoot}` : ''}。`)
   console.log('')
   console.log('提示：')
-  console.log('  · 九个目录必须在同一个 skills 根目录下，跨目录引用才成立')
+  console.log('  · 十个目录必须在同一个 skills 根目录下，跨目录引用才成立')
   console.log('  · 装完若 skill 未立即出现，是技能目录监听的刷新延迟，等一会儿或重启会话')
   console.log('  · 个人档案 / 风格 / 路由记忆都在 ~/.workbuddy/ 下，不受覆盖影响')
   console.log('  · 装完先跑 node scripts/verify.mjs，它检查的是仓库契约不是安装结果')

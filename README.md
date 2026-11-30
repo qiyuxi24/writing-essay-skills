@@ -1,7 +1,7 @@
 # Writing Skills — 中文写作 Skill 套件
 
 > 一套可独立安装、按场景路由的写作 Skill 套件。核心是 **writing-hub 总控** +
-> **八个文体模块**，与各平台的官方写作 Skill **互补共存**：官方能干的直接路由过去，
+> **九个文体模块**，与各平台的官方写作 Skill **互补共存**：官方能干的直接路由过去，
 > 本套件只做它擅长的——观点深度 + 反 AI 腔 + 个性化。
 
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -37,6 +37,7 @@ writing-essay-skills/
 ├── story-writing/          # 故事型回答 ·按需
 ├── job-writing/            # 求职材料 ·按需
 ├── campus-writing/         # 校园行政文案 ·按需
+├── course-report/          # 课程报告（思政/读书/论文/大作业）·按需
 ├── english-writing/        # 英文写作与润色 ·按需
 ├── scripts/                # verify.mjs 门禁 / install.mjs 安装器
 ├── template/SKILL.md       # 新模块骨架
@@ -79,7 +80,7 @@ cd writing-essay-skills
 node scripts/install.mjs --target workbuddy   # 或 doubao / claude / dsh
 ```
 
-九个目录必须装进**同一个** skills 根目录，跨目录引用才成立。各平台细节、
+十个目录必须装进**同一个** skills 根目录，跨目录引用才成立。各平台细节、
 只装部分模块、卸载、以及「装完技能没出现」怎么办，见
 [`docs/install.md`](docs/install.md)。
 
@@ -94,13 +95,15 @@ node scripts/install.mjs --target workbuddy   # 或 doubao / claude / dsh
 "用故事写一个我大学选专业的经历"                 → story-writing（按需）
 "帮我写一封给嘉立创 AI 岗的求职信"               → job-writing（按需）
 "写一份班级秋游活动方案"                         → campus-writing（按需）
+"写一篇思政实践报告，2000 字以上"               → course-report（按需）
 "帮我把这段自我介绍改成英文"                     → english-writing（按需）
 ```
 
 按需通道的模块也可以直接打命令注入完整正文：
 
 ```
-/job-writing      /campus-writing    /english-writing
+/job-writing      /campus-writing    /course-report
+/english-writing
 /science-writing  /story-writing
 ```
 
@@ -126,7 +129,7 @@ node scripts/install.mjs --target workbuddy   # 或 doubao / claude / dsh
 | 知乎/公众号观点长文 | `essay-writing` | 深度 + 反 AI 腔是本套件强项 |
 | 小红书种草/带货笔记 | 装了官方 `doubao-newmedia-writing` 就用它 | 完整新媒体流程；没有则 `essay-writing` 观点向 |
 | 学术论文 | 装了官方 `doubao-academic-*` 就用它 | 没有则英文走 `english-writing`，中文如实说明不覆盖 |
-| 求职材料 / 校园行政 / 英文润色 | 本套件对应模块 | 官方无专门覆盖 |
+| 求职材料 / 校园行政 / 课程报告 / 英文润色 | 本套件对应模块 | 官方无专门覆盖 |
 | 去 AI 味 | 本套件反 AI 腔闸门 | 官方 `doubao-human-signal` 存在时可叠加 |
 | 小说/短剧/书籍 | 官方对应 Skill（存在时） | 本套件明确不做 |
 

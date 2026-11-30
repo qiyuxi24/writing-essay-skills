@@ -5,7 +5,7 @@
 
 ## 这是什么
 
-中文写作 Skill 套件：一个门面（`writing-hub`）+ 八个文体模块 + 一个技能创作模块。
+中文写作 Skill 套件：一个门面（`writing-hub`）+ 九个文体模块 + 一个技能创作模块。
 纯 markdown，无运行时依赖；除两个脚本（自检、安装）外不含可执行代码。
 
 ## 仓库地图
@@ -32,6 +32,7 @@ writing-essay-skills/
 ├── story-writing/            # 故事（按需通道）
 ├── job-writing/              # 求职材料（按需通道）
 ├── campus-writing/           # 校园行政（按需通道）
+├── course-report/            # 课程报告：思政/读书/论文（按需通道）
 └── english-writing/          # 英文写作（按需通道）
 ```
 
@@ -65,7 +66,7 @@ writing-essay-skills/
 ## 双通道
 
 自动通道（`writing-hub`、`essay-writing`、`transcript-writing`、`skill-authoring`）
-常驻会话 catalog，模型能自己发现；按需通道（其余五个）设
+常驻会话 catalog，模型能自己发现；按需通道（其余六个）设
 `disable-model-invocation: true`，不占常驻 token，靠 `/模块名` 或门面读正文触发。
 
 判据只有一条：**高频且需要模型主动想起它 → 自动；低频或与别人抢触发 → 按需**。

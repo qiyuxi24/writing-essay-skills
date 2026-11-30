@@ -1,6 +1,6 @@
 # 安装
 
-> 本套件按"套件"设计：**`writing-hub` 与八个模块需安装到同一 skills 根目录**，
+> 本套件按"套件"设计：**`writing-hub` 与九个模块需安装到同一 skills 根目录**，
 > 模块间的跨目录引用（`../writing-hub/...`）才能生效。缺模块不会报错，但对应
 > 路由会退化为门面的通用闸门。
 
@@ -29,7 +29,7 @@ node scripts/install.mjs --dest "D:\some\skills" --dry-run
 
 ## 手动安装
 
-把九个目录（`writing-hub` + 八个模块）复制到目标 skills 根目录即可：
+把十个目录（`writing-hub` + 九个模块）复制到目标 skills 根目录即可：
 
 - **豆包**：`C:\Users\<用户名>\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.skills\`
 - **WorkBuddy**：`C:\Users\<用户名>\.workbuddy\skills\`
@@ -47,7 +47,7 @@ node scripts/install.mjs --dest "D:\some\skills" --dry-run
 
 支持 `SKILL.md`（含 `name` / `description` frontmatter）的平台均可安装。
 `disable-model-invocation` 是 DSH / Claude Code 系的字段，**不认它的平台会忽略
-该键**，五个按需模块退化为普通 skill——功能不减，只是常驻 token 会回来。
+该键**，六个按需模块退化为普通 skill——功能不减，只是常驻 token 会回来。
 
 ## 更新与自检
 
