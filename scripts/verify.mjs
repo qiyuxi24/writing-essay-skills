@@ -352,10 +352,12 @@ if (existsSync(join(ROOT, 'package.json'))) {
 
 /**
  * 经验层（references/tactics.md）是追加式容器，格式不统一就会退化成随笔集。
- * 这里强制三件事：
+ * 这里强制四件事：
  *   1. 有 tactics.md 的模块，正文必须有一句指针——否则文件存在但没人读
  *   2. 每条经验必须是 `### 标题` + 五个字段（场景/做法/为什么/来源/验证）
- *   3. 单文件 ≤ MAX_LINES.tactics 行
+ *   3. 单文件 ≤ MAX_LINES.tactics 行（只限主文件；拆出来的 tactics-*.md 不限行）
+ *   4. 拆出来的 tactics-*.md 里的条目，同样要过字段检查——
+ *      否则一拆分就等于逃出了校验，经验层会从这里开始烂
  */
 const TACTIC_FIELDS = ['场景', '做法', '为什么', '来源', '验证']
 
@@ -377,27 +379,32 @@ for (const m of modules) {
     fail(m.dir, '有 references/tactics.md，但 SKILL.md 正文没有指向它的指针（文件存在也不会被读）')
   }
 
-  // 条目字段
-  const entries = []
-  let cur = null
-  for (const line of txt.split(/\r?\n/)) {
-    const h = line.match(/^###\s+(.+?)\s*$/)
-    if (h) { if (cur) entries.push(cur); cur = { title: h[1], fields: [] }; continue }
-    if (/^##\s+/.test(line) && cur) { entries.push(cur); cur = null; continue }
-    if (!cur) continue
-    const f = line.match(/^-\s+\*\*(.+?)\*\*/)
-    if (f) cur.fields.push(f[1])
-  }
-  if (cur) entries.push(cur)
+  // 条目字段：主文件 + 所有 tactics-*.md 拆分文件
+  const refDir = join(ROOT, m.dir, 'references')
+  const parts = readdirSync(refDir).filter((f) => /^tactics-.*\.md$/.test(f)).sort()
+  for (const file of ['tactics.md', ...parts]) {
+    const body = file === 'tactics.md' ? txt : readFileSync(join(refDir, file), 'utf8')
+    const entries = []
+    let cur = null
+    for (const line of body.split(/\r?\n/)) {
+      const h = line.match(/^###\s+(.+?)\s*$/)
+      if (h) { if (cur) entries.push(cur); cur = { title: h[1], fields: [] }; continue }
+      if (/^##\s+/.test(line) && cur) { entries.push(cur); cur = null; continue }
+      if (!cur) continue
+      const f = line.match(/^-\s+\*\*(.+?)\*\*/)
+      if (f) cur.fields.push(f[1])
+    }
+    if (cur) entries.push(cur)
 
-  if (entries.length === 0) {
-    fail(m.dir, 'references/tactics.md 没有任何 `### 条目`（空文件不如删掉）')
-  }
-  for (const e of entries) {
-    tacticsEntries++
-    const missing = TACTIC_FIELDS.filter((f) => !e.fields.includes(f))
-    if (missing.length > 0) {
-      fail(m.dir, `经验条目「${e.title}」缺少字段：${missing.join('、')}（见 references/experience_layer.md §三）`)
+    if (entries.length === 0) {
+      fail(m.dir, `references/${file} 没有任何 \`### 条目\`（空文件不如删掉）`)
+    }
+    for (const e of entries) {
+      tacticsEntries++
+      const missing = TACTIC_FIELDS.filter((f) => !e.fields.includes(f))
+      if (missing.length > 0) {
+        fail(m.dir, `经验条目「${e.title}」（${file}）缺少字段：${missing.join('、')}（见 references/experience_layer.md §三）`)
+      }
     }
   }
 }

@@ -120,14 +120,15 @@ node scripts/install.mjs --target workbuddy   # 或 doubao / claude / dsh
 "帮我写一封给嘉立创 AI 岗的求职信"               → job-writing（按需）
 "写一份班级秋游活动方案"                         → campus-writing（按需）
 "写一篇思政实践报告，2000 字以上"               → course-report（按需）
-"帮我把这段自我介绍改成英文"                     → english-writing（按需）`n"按高考标准写一篇材料作文，800 字"               → gaokao-essay（按需）
+"帮我把这段自我介绍改成英文"                     → english-writing（按需）
+"按高考标准写一篇材料作文，800 字"               → gaokao-essay（按需）
 ```
 
 按需通道的模块也可以直接打命令注入完整正文：
 
 ```
-/job-writing      /campus-writing    /course-report`n/english-writing  /gaokao-essay
-/english-writing
+/job-writing      /campus-writing    /course-report
+/english-writing  /gaokao-essay
 /science-writing  /story-writing
 ```
 
