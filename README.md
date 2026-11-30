@@ -4,9 +4,9 @@
 > **八个文体模块**，与各平台的官方写作 Skill **互补共存**（官方能干的直接路由过去，
 > 本套件只做它擅长的：观点深度 + 反 AI 腔 + 个性化）。
 >
-> **v2.2 起采用双通道**：只有 `writing-hub`、`essay-writing`、`transcript-writing`
-> 常驻会话 catalog；其余五个模块设 `disable-model-invocation: true`，不进 catalog，
-> 靠 `/模块名` 或 hub 读取正文触发。常驻 description 从 2084 字符降到 264。
+> **v2.2 起采用双通道**：`writing-hub`、`essay-writing`、`transcript-writing`、
+> `skill-authoring` 常驻会话 catalog；其余五个模块设 `disable-model-invocation: true`，
+> 不进 catalog，靠 `/模块名` 或 hub 读取正文触发。常驻 description 从 2084 降到 295。
 >
 > **v3.0.0 起自带工具链**：`node scripts/verify.mjs` 做仓库自检，
 > `node scripts/install.mjs` 负责安装（先备份旧副本再覆盖）。

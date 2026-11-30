@@ -2,10 +2,10 @@
 
 > 本表是 writing-hub 的完整路由依据。判定顺序：**文体关键词 > 平台关键词 > 默认**。
 >
-> **通道说明**：`essay-writing` 与 `transcript-writing` 常驻会话 catalog，可直接
-> 调 `skill` 工具；其余五个模块设了 `disable-model-invocation: true`，不进 catalog，
-> 加载方式是 `read ../<模块>/SKILL.md`，或由用户打 `/<模块名>`。两条路都能拿到
-> 完整正文，区别只在是否占用每轮请求的常驻 token。
+> **通道说明**：`essay-writing`、`transcript-writing`、`skill-authoring` 常驻会话
+> catalog，可直接调 `skill` 工具；其余五个模块设了 `disable-model-invocation: true`，
+> 不进 catalog，加载方式是 `read ../<模块>/SKILL.md`，或由用户打 `/<模块名>`。
+> 两条路都能拿到完整正文，区别只在是否占用每轮请求的常驻 token。
 
 ## 一、按文体路由
 
@@ -22,6 +22,7 @@
 | 简历、求职信、cover letter、自我介绍（求职）、面试问答、职业规划陈述 | 求职材料 | `job-writing` |
 | 通知（行政）、请示、函件、申请（行政/学生）、工作总结、活动方案、倡议书 | 校园行政 | `campus-writing` |
 | 英文邮件、英文自我介绍、英文润色、英语作文批改、英语教学材料 | 英文写作 | `english-writing` |
+| 写个 skill、做个技能、改这个 SKILL.md、审查技能、description 怎么写 | 技能创作 | `skill-authoring` |
 | 学术论文、科研写作、期刊投稿 | 学术 | 装了豆包官方 `doubao-academic-*` 则路由过去，否则用 `english-writing` 处理语言层，内容与结构如实说明不覆盖 |
 | 论文润色、语法修改、表达提升 | 学术润色 | 中文走本套件反 AI 腔闸门；英文走 `english-writing` |
 | 母稿改写、一稿多发、多平台改写 | 改写 | 装了 `doubao-multiplatform-rewrite` 则路由，否则按 `essay-writing` 的平台适配章节逐个改写 |
