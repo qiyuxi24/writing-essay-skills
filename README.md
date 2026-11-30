@@ -136,7 +136,7 @@ node scripts/install.mjs --target workbuddy   # 或 doubao / claude / dsh
 ## 开发
 
 ```bash
-node scripts/verify.mjs     # 门禁：11 项契约检查，非 0 不许提交
+node scripts/verify.mjs     # 门禁：契约检查，非 0 不许提交
 ```
 
 仓库结构、模块契约、改动流程、已知约束见 [`AGENTS.md`](AGENTS.md)；
