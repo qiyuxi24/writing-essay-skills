@@ -1,7 +1,7 @@
 # Writing Skills — 中文写作 Skill 套件
 
 > 一套可独立安装、按场景路由的写作 Skill 套件。核心是 **writing-hub 总控** +
-> **七个文体模块**，与各平台的官方写作 Skill **互补共存**（官方能干的直接路由过去，
+> **八个文体模块**，与各平台的官方写作 Skill **互补共存**（官方能干的直接路由过去，
 > 本套件只做它擅长的：观点深度 + 反 AI 腔 + 个性化）。
 >
 > **v2.2 起采用双通道**：只有 `writing-hub`、`essay-writing`、`transcript-writing`
@@ -10,6 +10,9 @@
 >
 > **v3.0.0 起自带工具链**：`node scripts/verify.mjs` 做仓库自检，
 > `node scripts/install.mjs` 负责安装（先备份旧副本再覆盖）。
+>
+> **v3.1.0 起是流水线**：判体 → 定调 → 备料 → 成文 → 校验五阶段，每阶段交一张卡；
+> 分快写/标准/深做三档，跳档必须声明。新增 `skill-authoring` 模块讲怎么写 Skill。
 
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -22,19 +25,25 @@
 3. **平台绑定**——原来只按 WorkBuddy 生态写；现在 SKILL.md 用标准 frontmatter，
    可安装到豆包 / WorkBuddy / Claude Code 等支持 `SKILL.md` 规范的平台。
 
+v3.1 补上了第四个：**流程缺失**。原来 hub 只做"判体 → 路由"，定调可有可无、
+备料全靠现场发挥、校验靠自觉。现在五个阶段各有产物，能中断、能回退、能查出
+哪一步没做到。
+
 ## 套件结构
 
 ```
 writing-essay-skills/
 ├── README.md                       # 本文件（多平台安装说明）
 ├── LICENSE
-├── package.json                    # v3.0.0；npm run verify / install
+├── package.json                    # v3.1.0；npm run verify / install
 ├── scripts/
-│   ├── verify.mjs                  # 仓库自检：frontmatter、引用、description 预算
+│   ├── verify.mjs                  # 仓库自检：frontmatter、结构、引用、预算
 │   └── install.mjs                 # 安装器：备份旧副本后复制到 skills 根目录
 ├── writing-hub/                    # 【总控·自动通道】路由入口 + 跨文体核心资产
-│   ├── SKILL.md                    #   判断文体 → 路由 → 通用工作流
+│   ├── SKILL.md                    #   判体 → 编排流水线 → 兜底（门面，不写文体方法）
 │   └── references/
+│       ├── writing_pipeline.md     #   ★ 五阶段流水线：产物、预算、回退、校验三层
+│       ├── module_contract.md      #   ★ 模块契约：共享件、标准骨架、Verify 写法、预算
 │       ├── routing_table.md        #   完整路由判定表（文体×平台→目标）
 │       ├── routing_memory.md       #   按使用习惯调整路由（约定式记忆）
 │       ├── style_template.md       #   专属写作风格系统（多风格/按文体绑定）
@@ -43,9 +52,10 @@ writing-essay-skills/
 │       ├── user_profile_template.md#   用户写作身份档案（轻量/完整版）
 │       └── privacy_review.md       #   隐私审核机制
 ├── essay-writing/                  # 【模块·自动通道】议论文/观点文（知乎/公众号/小红书/抖音）
-│   ├── SKILL.md                    #   三层原则 + 场景体 + 公众号爆款传播模式 + 18项检查
+│   ├── SKILL.md                    #   三层原则 + 场景体 + 18项检查
 │   ├── assets/example_article.md   #   示例文章（含技法标注）
 │   └── references/
+│       ├── wechat_viral.md         #   ★ 公众号爆款五段式结构（v3.1 从正文外置）
 │       ├── writing_techniques.md   #   五大核心技法详解
 │       ├── structure_variants.md   #   对比/祛魅/悖论三种变体
 │       ├── thinking_toolkit.md     #   概念制造/生产者思维/脏词策略等
@@ -59,6 +69,8 @@ writing-essay-skills/
 │       ├── extraction.md           #   七类素材提炼清单（命题/论点/故事/数字/金句/类比/存疑）
 │       ├── framing_selection.md    #   结构选型（主题分层体 + 3 变体）
 │       └── quote_discipline.md     #   引语纪律与双语呈现
+├── skill-authoring/                # 【模块·自动通道】★ v3.1 新增：怎么写一个 Skill
+│   └── SKILL.md                    #   三层加载成本、description 触发器、可验证规则
 ├── science-writing/                # 【模块·按需通道】知识科普体（费曼式：类比先于术语）
 ├── story-writing/                  # 【模块·按需通道】故事型回答（8种故事模板）
 ├── job-writing/                    # 【模块·按需通道】求职材料（简历/求职信/面试/自我介绍）
@@ -70,9 +82,44 @@ writing-essay-skills/
 按需通道的模块不占常驻 token，要用户打 `/模块名`，或由 writing-hub 读取正文。
 两条路的产出质量一样，差别只在"谁先想到用它"。
 
+## 五阶段流水线（v3.1）
+
+```
+① 判体 ──→ ② 定调 ──→ ③ 备料 ──→ ④ 成文 ──→ ⑤ 校验
+ 文体卡     基调卡      素材卡      草稿      校验报告
+```
+
+每阶段必须交出一张可看见的卡。**没有产物就无法校验，也无法中断后续跑**——
+"定调"如果只是心里想了一下，第 ⑤ 步就查不出跑调。
+
+不是所有文章都值得跑完五个阶段，所以分三档：
+
+| 档 | 触发 | 跑哪些 | 交付 |
+|---|---|---|---|
+| **快写** | <800 字、公文、材料已齐 | ①③④⑤（跳过定调） | 成稿 + 一行校验结论 |
+| **标准** | 观点文、科普、故事 | ①②③④⑤ | 成稿 + 基调卡 + 清单结果 |
+| **深做** | >3000 字、需调研、素材可复用 | 全五阶段 | 成稿 + 三张卡 + 校验报告 |
+
+**跳档必须声明**："本次用议论文默认基调，未单独定调"。默默跳过等于让用户以为
+你定过调，出了偏差他无从判断是谁的问题。
+
+### 素材卡：一次性，不落库
+
+备料阶段的产物是**素材卡**，随稿交付、不落盘、不建库。五栏：已核实 / 待核实 /
+场景 / 引语 / 类比。检索预算按档位卡死：快写 0 次、标准 ≤5 次、深做 ≤15 次。
+
+**铁律：待核实项不许当事实写进正文。** 三条出路——找到来源、降级为个人观察、
+删掉。素材不够撑篇幅时缩篇幅或换角度，不用"据说""有研究表明"填空。
+
+> 为什么不建持久素材库：落库的收益只在同一批素材被多篇复用时才成立。如果每篇
+> 话题都不同，库会变成只进不出的垃圾场，还得维护去重、过期、上限。等真出现
+> "这篇要用上个月查过的素材"，再升级成库。
+
+完整定义见 `writing-hub/references/writing_pipeline.md`。
+
 ## 安装（多平台）
 
-> 本套件按"套件"设计：**writing-hub 与七个模块需安装到同一 skills 根目录**，
+> 本套件按"套件"设计：**writing-hub 与八个模块需安装到同一 skills 根目录**，
 > 模块间的跨目录引用（`../writing-hub/...`、`../essay-writing/...`）才能生效。
 > 缺模块不会报错，但对应路由会退化为 hub 的通用闸门。
 
@@ -80,8 +127,9 @@ writing-essay-skills/
 
 1. 克隆/下载本仓库
 2. 将 `writing-hub/`、`essay-writing/`、`transcript-writing/`、`science-writing/`、
-   `story-writing/`、`job-writing/`、`campus-writing/`、`english-writing/`
-   **八个目录**复制到
+   `story-writing/`、`job-writing/`、`campus-writing/`、`english-writing/`、
+   `skill-authoring/`
+   **九个目录**复制到
    豆包 skills 根目录：
    `C:\Users\<用户名>\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.skills\`
    （macOS/Linux 对应 `~/.doubao/.../.skills/`）
@@ -98,7 +146,7 @@ cd writing-essay-skills
 node scripts/install.mjs --target workbuddy
 ```
 
-手动装也行：把八个目录（writing-hub + 七个模块）复制到
+手动装也行：把九个目录（writing-hub + 八个模块）复制到
 `C:\Users\<用户名>\.workbuddy\skills\`（macOS/Linux 为 `~/.workbuddy/skills/`）。
 对话中可用 `@skill:writing-hub` 显式触发，或直接说需求自动触发。
 
@@ -110,7 +158,7 @@ node scripts/install.mjs --target workbuddy
 node scripts/install.mjs --dest <平台的 skills 根目录>
 ```
 
-内置 target 除 `workbuddy` 外还有 `doubao` / `claude` / `dsh`。保持八个目录在同一
+内置 target 除 `workbuddy` 外还有 `doubao` / `claude` / `dsh`。保持九个目录在同一
 根目录即可。`disable-model-invocation` 是 DSH / Claude Code 系的字段，不认它的
 平台会忽略该键，五个按需模块退化为普通 skill——功能不减，只是常驻 token 会回来。
 
@@ -306,6 +354,16 @@ applies_to: essay-writing, science-writing
 
 ## 质量体系
 
+三层校验，从下往上跑，下层不过就不用看上层：
+
+| 层 | 检查什么 | 谁定义 |
+|---|---|---|
+| 通用闸门 | 编号/禁用词/自我辩护/虚构引用/标点/裸数字/隐私 | `core_principles.md` |
+| 模块清单 | 各文体的专项质量项（每条可验证） | 各模块 `## Verify` |
+| 事实复核 | 关键事实的来源是否支持正文的用法（仅深做档） | 人工抽 2-3 条 |
+
+各模块的可验证项：
+
 - **writing-hub**：跨文体公共检查（8 项）——价值增量、场景、事实、AI腔、标点、节奏、隐私
 - **essay-writing**：18 项文体检查——开篇出刀、反问、格言收束、场景体、禁词、标点纪律等
 - **transcript-writing**：十条质量标准——反差标题、素材背书、概要先行、主题分层、判断句节标题、双语金句、类比具象化、诚实标注、对话现场、元反思结尾 + 引语逐字核对
@@ -314,8 +372,43 @@ applies_to: essay-writing, science-writing
 - **job-writing**：证据化检查——无形容词空转、STAR 完整、量化结果、岗位针对性
 - **campus-writing**：公文检查——文体格式、六要素完整、无空转套话
 - **english-writing**：地道性检查——回译测试、冗余删除、语域匹配、学术限定
+- **skill-authoring**：Skill 自检——description 三要素、五节结构、引用可解析
+
+**v3.1 的改动**：所有清单从"观点是否深刻"这类不可验证项，改成上限/禁令/比例。
+写"句子 ≤25 词"不写"要简洁"——不可验证的标准等于没有标准。八个模块也统一了
+结构（核心方法 / 写作流程 / Verify / Do not），`verify.mjs` 现在会机械检查。
 
 ## 更新日志
+
+### v3.1.0 (2026-11-30)
+
+把「一堆好方法」变成「一条能跑、能中断、能校验的流水线」。这一版改动最大，
+但也最容易解释：**以前只有文体的知识，没有写作的过程**。
+
+- **新增五阶段流水线**（`writing-hub/references/writing_pipeline.md`）：
+  判体 → 定调 → 备料 → 成文 → 校验，每阶段交一张卡（文体卡/基调卡/素材卡/草稿/
+  校验报告）。分快写、标准、深做三档，**跳档必须声明**。
+- **新增素材卡机制**：五栏（已核实/待核实/场景/引语/类比），一次性产物，随稿
+  交付、不落盘、不建库。检索预算卡死（0/5/15 次）。铁律：待核实项不许当事实
+  写进正文。素材不够时缩篇幅或换角度，不用"据说"填空。
+- **新增第 9 个模块 `skill-authoring`**：把「怎么写 Skill」做成一等公民。
+  讲三层加载成本、description 是唯一触发器、规则必须可验证、渐进披露、
+  相对引用约束、frontmatter 硬约束。含结构模板与自检清单。
+- **新增 `writing-hub/references/module_contract.md`**：把六个模块各写一遍的
+  「与本套件的关系」（45 行 + 21 处跨目录引用）收敛成一份契约。模块正文只留
+  一行指路，引用从 21 处降到 7 处。
+- **八个模块统一结构**：核心方法 / 写作流程 / Verify / Do not 四节固定，
+  Verify 与 Do not 必须在文末。补上原先缺失的 `## Verify` 与 `## Do not`
+  （每条 Do not 都写了原因）。
+- **检查清单全部可验证化**：把"观点是否深刻""语言是否流畅"改成
+  "画面级场景 ≥3 个""连续同节奏段落 ≤2""禁用词命中 0 次"。
+- **hub 重写为纯门面**：从 158 行的混合体（路由 + 文体方法 + 流程）压到
+  编排层，文体方法全交给模块。description 从 101 降到 82 字符。
+- **`verify.mjs` 增补三项检查**：正文长度上限（模块 ≤150 / hub ≤160）、
+  必需章节齐全且顺序正确、hub 模块表与磁盘目录一致。引用解析支持"以模块目录
+  为基准"的写法（`module_contract.md` 是给模块看的）。
+- **常驻 description 从 264 降到 295 字符**（9 个模块，含新增的 skill-authoring）。
+- 公众号爆款结构从 `essay-writing/SKILL.md` 外置到 `references/wechat_viral.md`。
 
 ### v3.0.0 (2026-11-30)
 

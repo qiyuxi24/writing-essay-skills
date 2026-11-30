@@ -1,8 +1,8 @@
 {
   "name": "writing-essay-skills",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "private": true,
-  "description": "中文写作 Skill 套件：writing-hub 总控 + 七个文体模块，双通道加载，自带风格系统与路由记忆",
+  "description": "中文写作 Skill 套件：writing-hub 总控 + 八个文体模块，五阶段流水线，双通道加载，自带风格系统与路由记忆",
   "type": "module",
   "scripts": {
     "verify": "node scripts/verify.mjs",
