@@ -1,0 +1,7 @@
+# 统一按 LF 存储，检出时由 git 按平台转换（Windows 上 core.autocrlf=true 会转成 CRLF）
+* text=auto eol=lf
+
+# Markdown 与脚本按文本处理
+*.md text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
