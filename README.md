@@ -7,6 +7,9 @@
 > **v2.2 起采用双通道**：只有 `writing-hub`、`essay-writing`、`transcript-writing`
 > 常驻会话 catalog；其余五个模块设 `disable-model-invocation: true`，不进 catalog，
 > 靠 `/模块名` 或 hub 读取正文触发。常驻 description 从 2084 字符降到 264。
+>
+> **v3.0.0 起自带工具链**：`node scripts/verify.mjs` 做仓库自检，
+> `node scripts/install.mjs` 负责安装（先备份旧副本再覆盖）。
 
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -22,9 +25,13 @@
 ## 套件结构
 
 ```
-writing-essey-skills/
+writing-essay-skills/
 ├── README.md                       # 本文件（多平台安装说明）
 ├── LICENSE
+├── package.json                    # v3.0.0；npm run verify / install
+├── scripts/
+│   ├── verify.mjs                  # 仓库自检：frontmatter、引用、description 预算
+│   └── install.mjs                 # 安装器：备份旧副本后复制到 skills 根目录
 ├── writing-hub/                    # 【总控·自动通道】路由入口 + 跨文体核心资产
 │   ├── SKILL.md                    #   判断文体 → 路由 → 通用工作流
 │   └── references/
@@ -83,16 +90,29 @@ writing-essey-skills/
 
 ### WorkBuddy
 
-1. 将八个目录（writing-hub + 七个模块）复制到：`C:\Users\<用户名>\.workbuddy\skills\`（macOS/Linux 为
-   `~/.workbuddy/skills/`）
-2. 对话中可用 `@skill:writing-hub` 显式触发，或直接说需求自动触发
+推荐用安装脚本，它会自动备份旧副本、逐个目录复制、不碰目标里其它 skill：
+
+```bash
+git clone https://github.com/qiyuxi24/writing-essay-skills.git
+cd writing-essay-skills
+node scripts/install.mjs --target workbuddy
+```
+
+手动装也行：把八个目录（writing-hub + 七个模块）复制到
+`C:\Users\<用户名>\.workbuddy\skills\`（macOS/Linux 为 `~/.workbuddy/skills/`）。
+对话中可用 `@skill:writing-hub` 显式触发，或直接说需求自动触发。
 
 ### 其他平台（Claude Code / Cursor 等）
 
 支持 `SKILL.md`（含 `name`/`description` frontmatter）的平台均可安装：
-将各 skill 目录放入平台约定的 skills 目录，保持八个目录在同一根目录即可。
-`disable-model-invocation` 是 DSH / Claude Code 系的字段，不认它的平台会忽略
-该键，五个按需模块退化为普通 skill——功能不减，只是常驻 token 会回来。
+
+```bash
+node scripts/install.mjs --dest <平台的 skills 根目录>
+```
+
+内置 target 除 `workbuddy` 外还有 `doubao` / `claude` / `dsh`。保持八个目录在同一
+根目录即可。`disable-model-invocation` 是 DSH / Claude Code 系的字段，不认它的
+平台会忽略该键，五个按需模块退化为普通 skill——功能不减，只是常驻 token 会回来。
 
 ### 只装部分模块？
 
@@ -100,14 +120,17 @@ writing-essey-skills/
 - 只想用求职材料 → 只装 `writing-hub` + `job-writing`
 - 核心资产（反AI腔、用户档案、隐私审核）都在 `writing-hub` 里，建议总是安装它
 
-### 更新
+### 更新与自检
 
 ```bash
-cd writing-essey-skills && git pull
+cd writing-essay-skills && git pull
+node scripts/install.mjs --target workbuddy   # 自动备份旧副本后覆盖
+node scripts/verify.mjs                        # 检查 frontmatter、引用、description 预算
 ```
 
-然后把更新后的八个目录重新复制到 skills 根目录。覆盖前先确认目标目录里没有
-你自己改过的版本（WorkBuddy 用户常在这里留旧副本）。
+`verify.mjs` 会拦住这些常见事故：name 与目录名不一致、description 超预算、
+`../` 相对引用断链、hub 引用了不存在的模块、版本号没同步。加进 CI 或
+git pre-commit 都行——它只读文件，不改任何东西。
 
 ## 使用方式
 
@@ -293,6 +316,31 @@ applies_to: essay-writing, science-writing
 - **english-writing**：地道性检查——回译测试、冗余删除、语域匹配、学术限定
 
 ## 更新日志
+
+### v3.0.0 (2026-11-30)
+
+从「一堆 markdown」升级成**可自检、可安装的套件**。这一版没有改任何写作方法论，
+改的是工程可靠性——之前每次改完文件只能靠人眼核对，现在有脚本兜底。
+
+- **新增 `scripts/verify.mjs` 仓库自检**。检查项：
+  - `name` 必须与目录名一致，且为 kebab-case
+  - `description` 预算：自动通道单条 ≤110、按需通道单条 ≤90、常驻合计 ≤300
+  - `disable-model-invocation` 必须是 `true` 或不存在（写 `false` 会让 skill 被丢弃）
+  - 全仓 `../` 相对引用可解析（拦断链）
+  - writing-hub 正文引用的模块必须真实存在；`doubao-*` 视为平台自带，放行
+  - `package.json` 版本号必须出现在 README 里
+  - 支持 `--json` 输出，退出码 0/1，可直接进 CI 或 pre-commit
+- **新增 `scripts/install.mjs` 安装器**。解决的问题：套件必须成套安装，
+  手工复制容易漏目录、容易覆盖掉自己改过的版本。行为：
+  - 内置 target：`workbuddy` / `doubao` / `claude` / `dsh`，也支持 `--dest` 任意路径
+  - 覆盖前**先备份**，且备份放在 skills 根目录**之外**（`<父目录>/skills-backup-<时间戳>/`），
+    不污染技能扫描目录
+  - 目标里存在但本仓库没有的目录，一律不动
+  - `--dry-run` 可预演
+- 新增 `package.json`，版本号 3.0.0，`npm run verify` / `npm run install:workbuddy`
+- README 安装章节改为脚本优先，补「更新与自检」小节
+- 修正仓库目录名拼写：`writing-essey-skills` → `writing-essay-skills`
+  （远程仓库地址本来是对的，只有本地目录名拼错）
 
 ### v2.3.0 (2026-11-30)
 

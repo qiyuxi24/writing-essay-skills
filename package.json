@@ -1,0 +1,17 @@
+{
+  "name": "writing-essay-skills",
+  "version": "3.0.0",
+  "private": true,
+  "description": "中文写作 Skill 套件：writing-hub 总控 + 七个文体模块，双通道加载，自带风格系统与路由记忆",
+  "type": "module",
+  "scripts": {
+    "verify": "node scripts/verify.mjs",
+    "verify:json": "node scripts/verify.mjs --json",
+    "install:workbuddy": "node scripts/install.mjs --target workbuddy",
+    "install:doubao": "node scripts/install.mjs --target doubao"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
