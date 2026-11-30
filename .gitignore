@@ -31,3 +31,7 @@ dist/
 
 # Personal writing styles (local only)
 /writing_styles/
+
+# 个人草稿：书稿原文、验证样稿等，不进仓库
+# 这里的文件可能含真实姓名、联系方式、未发表内容
+drafts/
