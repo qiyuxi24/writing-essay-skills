@@ -88,9 +88,16 @@ function sectionTitles(body) {
 
 /* ---------- 发现模块 ---------- */
 
+/**
+ * 模块 = 含 SKILL.md 的顶层目录。
+ * 这些目录不是模块：scripts/docs 是工具与文档，template 是骨架（它的 frontmatter
+ * 故意写成占位符，不参与契约检查）。
+ */
+const NON_MODULE_DIRS = new Set(['.git', 'node_modules', 'scripts', 'docs', 'template'])
+
 const skillDirs = readdirSync(ROOT)
   .filter((n) => {
-    if (n === '.git' || n === 'node_modules' || n === 'scripts' || n === 'docs') return false
+    if (NON_MODULE_DIRS.has(n)) return false
     const p = join(ROOT, n)
     return statSync(p).isDirectory() && existsSync(join(p, 'SKILL.md'))
   })
@@ -226,46 +233,75 @@ for (const file of mdFiles) {
 }
 pass('repo', `相对引用 ${refCount} 处全部可解析`)
 
-/* ---------- 检查 6：hub 表格里的模块都真实存在 ---------- */
+/* ---------- 检查 6：路由表与磁盘目录一致 ---------- */
 
 /**
- * 平台自带的 skill 不算本地模块：装了才有，没装就该走兜底。
- * 约定：doubao-* 是豆包平台官方 skill，不在本仓库内。
+ * 路由的唯一出处是 routing_table.md，不是门面正文。
+ * 所以这里检查的是路由表，门面只负责指路。
+ * 平台自带 skill 不算本地模块：装了才有，没装就该走兜底（约定 doubao-* 为平台自带）。
  */
 const PLATFORM_SKILL = /^doubao-/
 
 const hub = modules.find((m) => m.name === 'writing-hub')
-if (!hub) {
-  fail('repo', '缺少 writing-hub 模块')
+if (!hub) fail('repo', '缺少 writing-hub 模块')
+
+const routingPath = join(ROOT, 'writing-hub', 'references', 'routing_table.md')
+let routingRows = []
+if (!existsSync(routingPath)) {
+  fail('writing-hub', '缺少 references/routing_table.md（路由唯一出处）')
 } else {
-  const referenced = new Set()
-  const platformRefs = new Set()
-  for (const m of hub.body.matchAll(/`([a-z0-9-]+-writing)`/g)) {
-    if (PLATFORM_SKILL.test(m[1])) platformRefs.add(m[1])
-    else referenced.add(m[1])
+  const txt = readFileSync(routingPath, 'utf8')
+  // 只认模块清单表：行首是 `模块名` 且第二列是「自动」或「按需」
+  for (const line of txt.split(/\r?\n/)) {
+    const m = line.match(/^\|\s*`([a-z0-9-]+)`\s*\|\s*(自动|按需)\s*\|/)
+    if (m) routingRows.push({ name: m[1], channel: m[2] === '自动' ? 'auto' : 'manual' })
   }
-  for (const name of referenced) {
-    if (!byName.has(name)) fail('writing-hub', `正文引用了不存在的模块：${name}`)
+
+  const localNames = modules.map((m) => m.name).filter((n) => n !== 'writing-hub')
+  const listed = routingRows.map((r) => r.name)
+
+  const missingInTable = localNames.filter((n) => !listed.includes(n))
+  const missingOnDisk = listed.filter((n) => !byName.has(n))
+  if (missingInTable.length > 0) fail('routing_table.md', `路由表漏了磁盘上的模块：${missingInTable.join('、')}`)
+  if (missingOnDisk.length > 0) fail('routing_table.md', `路由表列了磁盘上没有的模块：${missingOnDisk.join('、')}`)
+
+  // 通道声明必须与 frontmatter 一致，否则用户按表操作会撞 "not available"
+  for (const r of routingRows) {
+    const mod = byName.get(r.name)
+    if (mod && mod.channel !== r.channel) {
+      fail('routing_table.md',
+        `${r.name} 通道标注为「${r.channel === 'auto' ? '自动' : '按需'}」，` +
+        `但 frontmatter 实际是「${mod.channel === 'auto' ? '自动' : '按需'}」`)
+    }
   }
-  if (referenced.size > 0) pass('writing-hub', `引用的 ${referenced.size} 个本地模块均存在`)
-  if (platformRefs.size > 0) {
-    pass('writing-hub', `另有 ${platformRefs.size} 个平台自带 skill 引用（不要求本地存在）`)
+
+  // 正文路径列必须能解析
+  for (const line of txt.split(/\r?\n/)) {
+    const m = line.match(/^\|\s*`([a-z0-9-]+)`\s*\|\s*(?:自动|按需)\s*\|\s*`([^`]+)`/)
+    if (!m) continue
+    if (!resolves(m[2], routingPath)) {
+      fail('routing_table.md', `${m[1]} 的正文路径无法解析：${m[2]}`)
+    }
+  }
+
+  if (missingInTable.length === 0 && missingOnDisk.length === 0) {
+    pass('routing_table.md', `路由表 ${listed.length} 个模块与磁盘一致，通道标注相符`)
   }
 }
 
-/* ---------- 检查 7：hub 模块表与磁盘目录一致 ---------- */
+/* ---------- 检查 7：根目录文档引用的路径存在 ---------- */
 
-if (hub) {
-  const tableRows = [...hub.body.matchAll(/^\|\s*`([a-z0-9-]+)`\s*\|/gm)].map((m) => m[1])
-  const localRows = tableRows.filter((n) => !PLATFORM_SKILL.test(n))
-  const onDisk = modules.filter((m) => m.name !== 'writing-hub' && m.name !== 'skill-authoring').map((m) => m.name)
-  const missingInTable = onDisk.filter((n) => !localRows.includes(n))
-  const missingOnDisk = localRows.filter((n) => !byName.has(n))
-  if (missingInTable.length > 0) fail('writing-hub', `模块表漏了：${missingInTable.join('、')}`)
-  if (missingOnDisk.length > 0) fail('writing-hub', `模块表列了磁盘上没有的：${missingOnDisk.join('、')}`)
-  if (missingInTable.length === 0 && missingOnDisk.length === 0) {
-    pass('writing-hub', `模块表 ${localRows.length} 行与磁盘一致`)
+for (const doc of ['README.md', 'AGENTS.md']) {
+  const p = join(ROOT, doc)
+  if (!existsSync(p)) continue
+  const txt = readFileSync(p, 'utf8')
+  let n = 0
+  // 反引号里的仓库内相对路径（含目录），逐个检查
+  for (const m of txt.matchAll(/`((?:docs|scripts|template|writing-hub)\/[^`\s]+)`/g)) {
+    n++
+    if (!existsSync(join(ROOT, m[1]))) fail(doc, `引用了不存在的路径：${m[1]}`)
   }
+  if (n > 0) pass(doc, `${n} 处仓库内路径引用均存在`)
 }
 
 /* ---------- 检查 8：版本号一致 ---------- */
@@ -273,11 +309,13 @@ if (hub) {
 let pkgVersion = null
 if (existsSync(join(ROOT, 'package.json'))) {
   pkgVersion = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version
-  const readme = readFileSync(join(ROOT, 'README.md'), 'utf8')
-  if (!readme.includes(pkgVersion)) {
-    warn('README.md', `README 里没有出现当前版本号 ${pkgVersion}，记得更新变更说明`)
+  const changelogPath = join(ROOT, 'CHANGELOG.md')
+  if (!existsSync(changelogPath)) {
+    fail('CHANGELOG.md', '缺少 CHANGELOG.md（版本历史的唯一出处）')
+  } else if (!readFileSync(changelogPath, 'utf8').includes(pkgVersion)) {
+    fail('CHANGELOG.md', `没有当前版本号 ${pkgVersion} 的条目`)
   } else {
-    pass('repo', `版本号 ${pkgVersion} 与 README 一致`)
+    pass('repo', `版本号 ${pkgVersion} 与 CHANGELOG 一致`)
   }
 }
 
