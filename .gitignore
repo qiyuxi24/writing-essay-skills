@@ -25,8 +25,9 @@ __pycache__/
 dist/
 
 # User profile (contains personal info — never commit)
-essay_writing_profile.md
-routing_memory.md
+# 只匹配仓库根目录下的同名文件，避免误伤 writing-hub/references/ 里的模板
+/essay_writing_profile.md
+/routing_memory.md
 
 # Personal writing styles (local only)
-writing_styles/
+/writing_styles/
