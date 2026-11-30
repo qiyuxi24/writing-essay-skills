@@ -23,6 +23,7 @@
 | `campus-writing` | 按需 | `../campus-writing/SKILL.md` | 校园行政通知、申请、请示、函件、工作总结、活动方案 |
 | `course-report` | 按需 | `../course-report/SKILL.md` | 思政实践报告、读书报告/书评、课程论文、大作业 |
 | `english-writing` | 按需 | `../english-writing/SKILL.md` | 英文邮件、英文自我介绍、英文润色、英语教学材料 |
+| `gaokao-essay` | 按需 | `../gaokao-essay/SKILL.md` | 高考议论文、考场材料作文、任务驱动型作文、漫画作文、高中议论文作业 |
 
 平台自带 Skill（装了才有，不在本仓库内）：`doubao-newmedia-writing`（新媒体全流程）、
 `doubao-academic-*`（学术论文）、`doubao-multiplatform-rewrite`（一稿多发）、
@@ -35,6 +36,7 @@
 | 用户意图（触发词） | 文体 | 路由目标 |
 |-------------------|------|---------|
 | 议论文、观点文、社会评论、时评、深度长文、看法、如何看待 | 议论文/观点 | `essay-writing` |
+| 高考作文、考场作文、材料作文、任务驱动型作文、漫画作文、高中议论文、60分作文 | 高考议论文 | `gaokao-essay` |
 | 知乎回答、知乎体、回答、答题 | 知乎回答 | `essay-writing` |
 | 录音逐字稿、播客文字稿、访谈文本、对话记录转文章、整理成精辟文章 | 逐字稿成文 | `transcript-writing` |
 | 科普、讲原理、通俗解释、费曼、给非专业的人讲清楚 | 科普 | `science-writing` |

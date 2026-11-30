@@ -39,6 +39,7 @@ writing-essay-skills/
 ├── campus-writing/         # 校园行政文案 ·按需
 ├── course-report/          # 课程报告（思政/读书/论文/大作业）·按需
 ├── english-writing/        # 英文写作与润色 ·按需
+├── gaokao-essay/           # 高考议论文（材料/任务驱动/漫画）·按需
 ├── */references/tactics.md # 各模块的经验库（越用越厚，见下）
 ├── scripts/                # verify.mjs 门禁 / install.mjs 安装器
 ├── template/SKILL.md       # 新模块骨架
@@ -119,13 +120,13 @@ node scripts/install.mjs --target workbuddy   # 或 doubao / claude / dsh
 "帮我写一封给嘉立创 AI 岗的求职信"               → job-writing（按需）
 "写一份班级秋游活动方案"                         → campus-writing（按需）
 "写一篇思政实践报告，2000 字以上"               → course-report（按需）
-"帮我把这段自我介绍改成英文"                     → english-writing（按需）
+"帮我把这段自我介绍改成英文"                     → english-writing（按需）`n"按高考标准写一篇材料作文，800 字"               → gaokao-essay（按需）
 ```
 
 按需通道的模块也可以直接打命令注入完整正文：
 
 ```
-/job-writing      /campus-writing    /course-report
+/job-writing      /campus-writing    /course-report`n/english-writing  /gaokao-essay
 /english-writing
 /science-writing  /story-writing
 ```

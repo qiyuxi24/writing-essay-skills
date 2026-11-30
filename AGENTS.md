@@ -34,7 +34,8 @@ writing-essay-skills/
 ├── job-writing/              # 求职材料（按需通道）
 ├── campus-writing/           # 校园行政（按需通道）
 ├── course-report/            # 课程报告：思政/读书/论文（按需通道）
-└── english-writing/          # 英文写作（按需通道）
+├── english-writing/          # 英文写作（按需通道）
+└── gaokao-essay/             # 高考议论文（按需通道）
 ```
 
 ## 谁回答什么问题
@@ -72,7 +73,7 @@ writing-essay-skills/
 ## 双通道
 
 自动通道（`writing-hub`、`essay-writing`、`transcript-writing`、`skill-authoring`）
-常驻会话 catalog，模型能自己发现；按需通道（其余六个）设
+常驻会话 catalog，模型能自己发现；按需通道（其余七个）设
 `disable-model-invocation: true`，不占常驻 token，靠 `/模块名` 或门面读正文触发。
 
 判据只有一条：**高频且需要模型主动想起它 → 自动；低频或与别人抢触发 → 按需**。

@@ -1,6 +1,6 @@
 {
   "name": "writing-essay-skills",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "private": true,
   "description": "中文写作 Skill 套件：writing-hub 门面 + 各文体模块 + 技能创作模块，五阶段流水线，双通道加载，经验层可扩展，自带风格系统与路由记忆",
   "type": "module",
